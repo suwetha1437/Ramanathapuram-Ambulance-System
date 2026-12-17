@@ -1,1 +1,12 @@
 venv/ 
+
+# Python temporary files
+__pycache__/
+*.py[cod]
+
+# Local backup files
+data/processed/hospitals_map_backup.csv
+scripts/*.backup.py
+scripts/*.before-zoom-fix.py
+scripts/*.esri-backup.py
+scripts/*.tiles-backup.py

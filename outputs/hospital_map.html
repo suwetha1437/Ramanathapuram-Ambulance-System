@@ -1,0 +1,2883 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_1596154aeb6f1ed5bd38990c7a5ff53d {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+<div style="
+ position:fixed; top:12px; right:12px; z-index:9999;
+ background:white; padding:12px 16px; border-radius:8px;
+ box-shadow:0 2px 8px rgba(0,0,0,.25);
+ max-width:310px; max-height:45vh; overflow-y:auto;
+ font-family:Arial,sans-serif; font-size:13px;">
+ <h3 style="margin:0 0 8px">Hospital Map</h3>
+ <div><b>Verified locations:</b> 42</div>
+ <div><b>Pending verification:</b> 4</div>
+ <hr>
+ <b>Pending hospitals (not plotted)</b>
+ <ul style="padding-left:20px;margin-bottom:8px">
+ <li><b>H001</b> - Government Ramanathapuram Medical College and Hospital</li><li><b>H002</b> - Government District Headquarters Hospital, Ramanathapuram</li><li><b>H039</b> - Vizhiyagam Eye Hospital</li><li><b>H040</b> - Dr. Ramadass Hospital</li>
+ </ul>
+ <hr>
+ <div>&#128994; Government</div>
+ <div>&#128309; Private</div>
+ <div>&#128205; Markers represent recorded coordinates</div>
+</div>
+    
+            <div class="folium-map" id="map_1596154aeb6f1ed5bd38990c7a5ff53d" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_1596154aeb6f1ed5bd38990c7a5ff53d = L.map(
+                "map_1596154aeb6f1ed5bd38990c7a5ff53d",
+                {
+                    center: [9.36, 78.83],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_1596154aeb6f1ed5bd38990c7a5ff53d);
+
+            
+
+        
+    
+            var tile_layer_c54144590ed8aa523732a399e03ab248 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 17,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_c54144590ed8aa523732a399e03ab248.addTo(map_1596154aeb6f1ed5bd38990c7a5ff53d);
+        
+    
+            var marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095 = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_9d6f4de2af722003f07dc83d77bfdaec = L.marker(
+                [9.5552752, 78.5754542],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_437e19050a0271e874f28371ed1be4a9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5ec7aaf0b3ee5d0b733eb23a78c557b6 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_aaf89f33d77fc17bcebc5a1f34e691bc = $(`<div id="html_aaf89f33d77fc17bcebc5a1f34e691bc" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Government Hospital, Paramakudi</h4>       <b>Hospital ID:</b> H003<br>       <b>Ownership:</b> Government<br>       <b>Category:</b> General / Sub-District Hospital<br>       <b>Town:</b> Paramakudi<br>       <b>Address:</b> Kaattu Paramakudi, NH-49, Madurai-Rameswaram Main Road, Paramakudi, Tamil Nadu 623707<br>       <b>Phone:</b> 04564-226566<br>       <b>Emergency:</b> Yes<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Google Maps location checked; coordinates recorded     </div>     </div>`)[0];
+                popup_5ec7aaf0b3ee5d0b733eb23a78c557b6.setContent(html_aaf89f33d77fc17bcebc5a1f34e691bc);
+            
+        
+
+        marker_9d6f4de2af722003f07dc83d77bfdaec.bindPopup(popup_5ec7aaf0b3ee5d0b733eb23a78c557b6)
+        ;
+
+        
+    
+    
+            marker_9d6f4de2af722003f07dc83d77bfdaec.bindTooltip(
+                `<div>
+                     H003 - Government Hospital, Paramakudi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_9d6f4de2af722003f07dc83d77bfdaec.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_9d6f4de2af722003f07dc83d77bfdaec.setIcon(icon_437e19050a0271e874f28371ed1be4a9);
+            
+    
+            var marker_d80546bd9276b0514061da81fd1c77e6 = L.marker(
+                [9.3486953, 78.5146435],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_2abad0f2067850055202d0b36cbd2173 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f1842ca7e6d4674d14b0a8a1e32f04a1 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_069ed6da1592a662acc2101b513f4452 = $(`<div id="html_069ed6da1592a662acc2101b513f4452" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Government Hospital, Mudukulathur</h4>       <b>Hospital ID:</b> H004<br>       <b>Ownership:</b> Government<br>       <b>Category:</b> General / Sub-District Hospital<br>       <b>Town:</b> Mudukulathur<br>       <b>Address:</b> Pmk Road, Mudukulathur, Tamil Nadu 623704<br>       <b>Phone:</b> Not available<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Verified coordinates     </div>     </div>`)[0];
+                popup_f1842ca7e6d4674d14b0a8a1e32f04a1.setContent(html_069ed6da1592a662acc2101b513f4452);
+            
+        
+
+        marker_d80546bd9276b0514061da81fd1c77e6.bindPopup(popup_f1842ca7e6d4674d14b0a8a1e32f04a1)
+        ;
+
+        
+    
+    
+            marker_d80546bd9276b0514061da81fd1c77e6.bindTooltip(
+                `<div>
+                     H004 - Government Hospital, Mudukulathur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_d80546bd9276b0514061da81fd1c77e6.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d80546bd9276b0514061da81fd1c77e6.setIcon(icon_2abad0f2067850055202d0b36cbd2173);
+            
+    
+            var marker_d51661bb80f3bef795e34aa9c676c3ba = L.marker(
+                [9.282768, 79.312173],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_e339a25d275b474505aaa6c432a8797c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ff515e585099d0fc5f095b9f705dd98f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_8f28ef4e8333bf6021ceaa0c113e46f8 = $(`<div id="html_8f28ef4e8333bf6021ceaa0c113e46f8" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Government Hospital, Rameswaram</h4>       <b>Hospital ID:</b> H005<br>       <b>Ownership:</b> Government<br>       <b>Category:</b> General / Sub-District Hospital<br>       <b>Town:</b> Rameswaram<br>       <b>Address:</b> 6th Line, NH-49, Dhanushkodi Main Road, Rameswaram, Tamil Nadu 623526<br>       <b>Phone:</b> 04573-221233<br>       <b>Emergency:</b> Yes<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Verified coordinates     </div>     </div>`)[0];
+                popup_ff515e585099d0fc5f095b9f705dd98f.setContent(html_8f28ef4e8333bf6021ceaa0c113e46f8);
+            
+        
+
+        marker_d51661bb80f3bef795e34aa9c676c3ba.bindPopup(popup_ff515e585099d0fc5f095b9f705dd98f)
+        ;
+
+        
+    
+    
+            marker_d51661bb80f3bef795e34aa9c676c3ba.bindTooltip(
+                `<div>
+                     H005 - Government Hospital, Rameswaram
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_d51661bb80f3bef795e34aa9c676c3ba.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d51661bb80f3bef795e34aa9c676c3ba.setIcon(icon_e339a25d275b474505aaa6c432a8797c);
+            
+    
+            var marker_b8c1408530fff3a40b509c39fb0c6d05 = L.marker(
+                [9.7830202, 78.9193188],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_7d84cfe7b8e5cacedd23ab5c8b957acd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_61edddd5ad6e6130c7edc4b8e9020279 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_6594a6710e69664af0a4e9c4a20678b1 = $(`<div id="html_6594a6710e69664af0a4e9c4a20678b1" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Government Hospital, Thiruvadanai</h4>       <b>Hospital ID:</b> H006<br>       <b>Ownership:</b> Government<br>       <b>Category:</b> General / Sub-District Hospital<br>       <b>Town:</b> Thiruvadanai<br>       <b>Address:</b> Thiruvadanai, Tamil Nadu 623407<br>       <b>Phone:</b> 04561-254286<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Verified coordinates     </div>     </div>`)[0];
+                popup_61edddd5ad6e6130c7edc4b8e9020279.setContent(html_6594a6710e69664af0a4e9c4a20678b1);
+            
+        
+
+        marker_b8c1408530fff3a40b509c39fb0c6d05.bindPopup(popup_61edddd5ad6e6130c7edc4b8e9020279)
+        ;
+
+        
+    
+    
+            marker_b8c1408530fff3a40b509c39fb0c6d05.bindTooltip(
+                `<div>
+                     H006 - Government Hospital, Thiruvadanai
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_b8c1408530fff3a40b509c39fb0c6d05.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_b8c1408530fff3a40b509c39fb0c6d05.setIcon(icon_7d84cfe7b8e5cacedd23ab5c8b957acd);
+            
+    
+            var marker_f355731b00594c0c6738e1a917a28b91 = L.marker(
+                [9.4153993, 78.3662161],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_407df4e7ed03a24ad92bf113de33ad41 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_750fa19efb71b82069c0083a5b204ef1 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_fbf1864977a39e01ba2728094a15d9bc = $(`<div id="html_fbf1864977a39e01ba2728094a15d9bc" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Government Hospital, Kamuthi</h4>       <b>Hospital ID:</b> H007<br>       <b>Ownership:</b> Government<br>       <b>Category:</b> General / Sub-District Hospital<br>       <b>Town:</b> Kamuthi<br>       <b>Address:</b> Kamuthi, Tamil Nadu 623603<br>       <b>Phone:</b> 04576-223332<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Verified coordinates     </div>     </div>`)[0];
+                popup_750fa19efb71b82069c0083a5b204ef1.setContent(html_fbf1864977a39e01ba2728094a15d9bc);
+            
+        
+
+        marker_f355731b00594c0c6738e1a917a28b91.bindPopup(popup_750fa19efb71b82069c0083a5b204ef1)
+        ;
+
+        
+    
+    
+            marker_f355731b00594c0c6738e1a917a28b91.bindTooltip(
+                `<div>
+                     H007 - Government Hospital, Kamuthi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_f355731b00594c0c6738e1a917a28b91.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f355731b00594c0c6738e1a917a28b91.setIcon(icon_407df4e7ed03a24ad92bf113de33ad41);
+            
+    
+            var marker_36ec56998022183e5c69864488a70bfd = L.marker(
+                [9.2167901, 78.4953706],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_0b3c72fc9ce03644f8ee9eab190530db = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_15c123e0238ad634e3d5a7317c628f23 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_b5ffa21eb5983ec2b389c5169e34d2de = $(`<div id="html_b5ffa21eb5983ec2b389c5169e34d2de" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Government King Sethupathi Hospital, Kadaladi</h4>       <b>Hospital ID:</b> H008<br>       <b>Ownership:</b> Government<br>       <b>Category:</b> General / Sub-District Hospital<br>       <b>Town:</b> Kadaladi<br>       <b>Address:</b> Kadaladi, Tamil Nadu 623703<br>       <b>Phone:</b> 04576-265235<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Verified coordinates     </div>     </div>`)[0];
+                popup_15c123e0238ad634e3d5a7317c628f23.setContent(html_b5ffa21eb5983ec2b389c5169e34d2de);
+            
+        
+
+        marker_36ec56998022183e5c69864488a70bfd.bindPopup(popup_15c123e0238ad634e3d5a7317c628f23)
+        ;
+
+        
+    
+    
+            marker_36ec56998022183e5c69864488a70bfd.bindTooltip(
+                `<div>
+                     H008 - Government King Sethupathi Hospital, Kadaladi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_36ec56998022183e5c69864488a70bfd.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_36ec56998022183e5c69864488a70bfd.setIcon(icon_0b3c72fc9ce03644f8ee9eab190530db);
+            
+    
+            var marker_f6b6be7364cb4745e7c9db338d702cfa = L.marker(
+                [9.234683, 78.786096],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_be32b951602678d94459e8667ec7ec3e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d136f61a9bc19f903bb8b3e1197903e5 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_a099aebb1dac554a333d3d4372aab83e = $(`<div id="html_a099aebb1dac554a333d3d4372aab83e" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Government Hospital, Keelakarai</h4>       <b>Hospital ID:</b> H009<br>       <b>Ownership:</b> Government<br>       <b>Category:</b> General / Sub-District Hospital<br>       <b>Town:</b> Keelakarai<br>       <b>Address:</b> Kanjirangudi, Keelakarai, Tamil Nadu 623517<br>       <b>Phone:</b> Not available<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Verified coordinates     </div>     </div>`)[0];
+                popup_d136f61a9bc19f903bb8b3e1197903e5.setContent(html_a099aebb1dac554a333d3d4372aab83e);
+            
+        
+
+        marker_f6b6be7364cb4745e7c9db338d702cfa.bindPopup(popup_d136f61a9bc19f903bb8b3e1197903e5)
+        ;
+
+        
+    
+    
+            marker_f6b6be7364cb4745e7c9db338d702cfa.bindTooltip(
+                `<div>
+                     H009 - Government Hospital, Keelakarai
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_f6b6be7364cb4745e7c9db338d702cfa.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f6b6be7364cb4745e7c9db338d702cfa.setIcon(icon_be32b951602678d94459e8667ec7ec3e);
+            
+    
+            var marker_7c373a300d924288dbbe370705a2c8df = L.marker(
+                [9.2761714, 79.1355812],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_3c8c6fa29adf5ec9622619bc3e292aea = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_46badbd4dce5cbded0d5e0bf07b8417e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_81782a1f8e4c7a2e89c395457dc4f4b0 = $(`<div id="html_81782a1f8e4c7a2e89c395457dc4f4b0" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Mandapam Camp Government Hospital</h4>       <b>Hospital ID:</b> H010<br>       <b>Ownership:</b> Government<br>       <b>Category:</b> General / Sub-District Hospital<br>       <b>Town:</b> Mandapam Camp<br>       <b>Address:</b> Mandapam, Tamil Nadu 623520<br>       <b>Phone:</b> Not available<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Google Maps location checked; coordinates recorded     </div>     </div>`)[0];
+                popup_46badbd4dce5cbded0d5e0bf07b8417e.setContent(html_81782a1f8e4c7a2e89c395457dc4f4b0);
+            
+        
+
+        marker_7c373a300d924288dbbe370705a2c8df.bindPopup(popup_46badbd4dce5cbded0d5e0bf07b8417e)
+        ;
+
+        
+    
+    
+            marker_7c373a300d924288dbbe370705a2c8df.bindTooltip(
+                `<div>
+                     H010 - Mandapam Camp Government Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_7c373a300d924288dbbe370705a2c8df.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_7c373a300d924288dbbe370705a2c8df.setIcon(icon_3c8c6fa29adf5ec9622619bc3e292aea);
+            
+    
+            var marker_3e837f2e964064b785b818cfb212fce6 = L.marker(
+                [9.3662843, 78.9499672],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_b275c1dc643e36f415d03f4d4cc62cf2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d3aa28af7e69867816b9ea257031bb19 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_550e4a1b753a50c0b2f58a837f4c8c31 = $(`<div id="html_550e4a1b753a50c0b2f58a837f4c8c31" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Government Hospital, Panaikulam</h4>       <b>Hospital ID:</b> H011<br>       <b>Ownership:</b> Government<br>       <b>Category:</b> General / Sub-District Hospital<br>       <b>Town:</b> Panaikulam<br>       <b>Address:</b> 9W8X+GX8, Panaikulam - Pudhuvalasai Main Road, Krishnapuram, Panaikulam, Alagankulam, Tamil Nadu 623522<br>       <b>Phone:</b> Not available<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Google Maps location checked; coordinates recorded     </div>     </div>`)[0];
+                popup_d3aa28af7e69867816b9ea257031bb19.setContent(html_550e4a1b753a50c0b2f58a837f4c8c31);
+            
+        
+
+        marker_3e837f2e964064b785b818cfb212fce6.bindPopup(popup_d3aa28af7e69867816b9ea257031bb19)
+        ;
+
+        
+    
+    
+            marker_3e837f2e964064b785b818cfb212fce6.bindTooltip(
+                `<div>
+                     H011 - Government Hospital, Panaikulam
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_3e837f2e964064b785b818cfb212fce6.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_3e837f2e964064b785b818cfb212fce6.setIcon(icon_b275c1dc643e36f415d03f4d4cc62cf2);
+            
+    
+            var marker_d4db377342d2c8591c4c2631eafd159f = L.marker(
+                [9.362363, 78.832763],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_a1116dd17bfc04617f9a1ef63bab69c5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fb9483fa080793a5c2debf85ea53f83f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_f60e8c6c2de3141f6970b172c6163b21 = $(`<div id="html_f60e8c6c2de3141f6970b172c6163b21" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Government Maternity &amp; Child Welfare Hospital, Ramanathapuram</h4>       <b>Hospital ID:</b> H012<br>       <b>Ownership:</b> Government<br>       <b>Category:</b> Maternity / Child Welfare<br>       <b>Town:</b> Ramanathapuram<br>       <b>Address:</b> Anna Nagar, East Coast Road, Singarathoppu, Chalai Bazar, Ramanathapuram, Tamil Nadu 623502<br>       <b>Phone:</b> Not available<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_fb9483fa080793a5c2debf85ea53f83f.setContent(html_f60e8c6c2de3141f6970b172c6163b21);
+            
+        
+
+        marker_d4db377342d2c8591c4c2631eafd159f.bindPopup(popup_fb9483fa080793a5c2debf85ea53f83f)
+        ;
+
+        
+    
+    
+            marker_d4db377342d2c8591c4c2631eafd159f.bindTooltip(
+                `<div>
+                     H012 - Government Maternity & Child Welfare Hospital, Ramanathapuram
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_d4db377342d2c8591c4c2631eafd159f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d4db377342d2c8591c4c2631eafd159f.setIcon(icon_a1116dd17bfc04617f9a1ef63bab69c5);
+            
+    
+            var marker_806eb16cd73d8e06907e97d02a000ccf = L.marker(
+                [9.365141, 78.823794],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_13f354a71ec137c884de0cde2723f33d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a7ac4955eed0899a3753ef94f3ff5091 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_7ecc20014fbd72fdb9b91de8d8660d2f = $(`<div id="html_7ecc20014fbd72fdb9b91de8d8660d2f" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Pioneer Hospitals Pvt. Ltd.</h4>       <b>Hospital ID:</b> H013<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> Multi-specialty<br>       <b>Town:</b> Ramanathapuram<br>       <b>Address:</b> No. 68, Madurai Road, Ramanathapuram, Tamil Nadu 623502<br>       <b>Phone:</b> 91503 46790<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_a7ac4955eed0899a3753ef94f3ff5091.setContent(html_7ecc20014fbd72fdb9b91de8d8660d2f);
+            
+        
+
+        marker_806eb16cd73d8e06907e97d02a000ccf.bindPopup(popup_a7ac4955eed0899a3753ef94f3ff5091)
+        ;
+
+        
+    
+    
+            marker_806eb16cd73d8e06907e97d02a000ccf.bindTooltip(
+                `<div>
+                     H013 - Pioneer Hospitals Pvt. Ltd.
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_806eb16cd73d8e06907e97d02a000ccf.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_806eb16cd73d8e06907e97d02a000ccf.setIcon(icon_13f354a71ec137c884de0cde2723f33d);
+            
+    
+            var marker_f01abb606a1f26b7fe90199a36b4e33e = L.marker(
+                [9.369828, 78.832781],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_ba9d5e4f2b93881fe1d1343d1f96f31b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5734eded2007aed2a31d128cb65fe086 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_cf6fcf63177eb68155639f6e2e9cb0ab = $(`<div id="html_cf6fcf63177eb68155639f6e2e9cb0ab" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Syed Ammal Trust Hospital</h4>       <b>Hospital ID:</b> H014<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> Multi-specialty / Maternity / Critical Care<br>       <b>Town:</b> Ramanathapuram<br>       <b>Address:</b> Dr. E.M. Abdullah Campus, 127 Swami Vivekanandar Salai, Ramanathapuram, Tamil Nadu 623504<br>       <b>Phone:</b> 94899 39962<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_5734eded2007aed2a31d128cb65fe086.setContent(html_cf6fcf63177eb68155639f6e2e9cb0ab);
+            
+        
+
+        marker_f01abb606a1f26b7fe90199a36b4e33e.bindPopup(popup_5734eded2007aed2a31d128cb65fe086)
+        ;
+
+        
+    
+    
+            marker_f01abb606a1f26b7fe90199a36b4e33e.bindTooltip(
+                `<div>
+                     H014 - Syed Ammal Trust Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_f01abb606a1f26b7fe90199a36b4e33e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f01abb606a1f26b7fe90199a36b4e33e.setIcon(icon_ba9d5e4f2b93881fe1d1343d1f96f31b);
+            
+    
+            var marker_f151328f6bdf3153f8fd26ec55de1671 = L.marker(
+                [9.365243, 78.819732],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_4fe05b8a25548130b3923d956e373643 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f24709ffdda162b99767358b9137beed = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_2d5f591b40c74b08356b58ca0349790e = $(`<div id="html_2d5f591b40c74b08356b58ca0349790e" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>A.R. Hospital</h4>       <b>Hospital ID:</b> H015<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> General Surgery / General Medicine / Gynaecology<br>       <b>Town:</b> Ramanathapuram<br>       <b>Address:</b> 46/6, Madurai Road, Opp. MPTC Shed, Ramanathapuram, Tamil Nadu 623501<br>       <b>Phone:</b> 04567-222472<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_f24709ffdda162b99767358b9137beed.setContent(html_2d5f591b40c74b08356b58ca0349790e);
+            
+        
+
+        marker_f151328f6bdf3153f8fd26ec55de1671.bindPopup(popup_f24709ffdda162b99767358b9137beed)
+        ;
+
+        
+    
+    
+            marker_f151328f6bdf3153f8fd26ec55de1671.bindTooltip(
+                `<div>
+                     H015 - A.R. Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_f151328f6bdf3153f8fd26ec55de1671.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f151328f6bdf3153f8fd26ec55de1671.setIcon(icon_4fe05b8a25548130b3923d956e373643);
+            
+    
+            var marker_c2d8404634cc782a9fa7810c3a39629a = L.marker(
+                [9.361519004921721, 78.85356248650754],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_0b841249fa1ab5b85d32f220d85374c2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8034f3d24796a8dfb7cdd8f8ffb84342 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e841fe5527195f8a1f07cebbb19d8426 = $(`<div id="html_e841fe5527195f8a1f07cebbb19d8426" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Aasi Multi Speciality Hospital</h4>       <b>Hospital ID:</b> H016<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> General Medicine / Surgery / Gynaecology / Nephrology / Urology / Orthopaedics<br>       <b>Town:</b> Ramanathapuram<br>       <b>Address:</b> No. 6/1115-1, D Block, Opp. RTO Office, Rameswaram Road, Ramanathapuram, Tamil Nadu 623504<br>       <b>Phone:</b> 04567-232301 / 7867086208<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_8034f3d24796a8dfb7cdd8f8ffb84342.setContent(html_e841fe5527195f8a1f07cebbb19d8426);
+            
+        
+
+        marker_c2d8404634cc782a9fa7810c3a39629a.bindPopup(popup_8034f3d24796a8dfb7cdd8f8ffb84342)
+        ;
+
+        
+    
+    
+            marker_c2d8404634cc782a9fa7810c3a39629a.bindTooltip(
+                `<div>
+                     H016 - Aasi Multi Speciality Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_c2d8404634cc782a9fa7810c3a39629a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c2d8404634cc782a9fa7810c3a39629a.setIcon(icon_0b841249fa1ab5b85d32f220d85374c2);
+            
+    
+            var marker_de23a6fe944a8a419743bf65ceb284a6 = L.marker(
+                [9.371794583984554, 78.83880237116414],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_703b6ee4f00abba1e902dc008ee02dd7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fdfacee3c20ea345bd17c703f9b4359c = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_23f898dfbbe116de60b8e127efca6d1c = $(`<div id="html_23f898dfbbe116de60b8e127efca6d1c" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Arogya Hospital</h4>       <b>Hospital ID:</b> H017<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> Multi-specialty / Surgery / Orthopaedics / Nephrology / Neurology / ENT<br>       <b>Town:</b> Ramanathapuram<br>       <b>Address:</b> 6/2, Devipattinam Road, Kenikarai, Ramanathapuram, Tamil Nadu 623504<br>       <b>Phone:</b> 04567-222888<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_fdfacee3c20ea345bd17c703f9b4359c.setContent(html_23f898dfbbe116de60b8e127efca6d1c);
+            
+        
+
+        marker_de23a6fe944a8a419743bf65ceb284a6.bindPopup(popup_fdfacee3c20ea345bd17c703f9b4359c)
+        ;
+
+        
+    
+    
+            marker_de23a6fe944a8a419743bf65ceb284a6.bindTooltip(
+                `<div>
+                     H017 - Arogya Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_de23a6fe944a8a419743bf65ceb284a6.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_de23a6fe944a8a419743bf65ceb284a6.setIcon(icon_703b6ee4f00abba1e902dc008ee02dd7);
+            
+    
+            var marker_7b2bd062ac9b37d54f14734e9046df2f = L.marker(
+                [9.363954289241832, 78.83335767301507],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_53f07295b15a48374ebabc5e41f4e3c0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7e2ecd93d8dcfbe1d60758afc4ab2176 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_967536497eeca9e13dd0f10f6c272090 = $(`<div id="html_967536497eeca9e13dd0f10f6c272090" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Eswar Eye and ENT Hospital</h4>       <b>Hospital ID:</b> H018<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> Ophthalmology / ENT<br>       <b>Town:</b> Ramanathapuram<br>       <b>Address:</b> No. 19, Lathams Bungalow Road, Ramanathapuram, Tamil Nadu 623501<br>       <b>Phone:</b> 04567-221170<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_7e2ecd93d8dcfbe1d60758afc4ab2176.setContent(html_967536497eeca9e13dd0f10f6c272090);
+            
+        
+
+        marker_7b2bd062ac9b37d54f14734e9046df2f.bindPopup(popup_7e2ecd93d8dcfbe1d60758afc4ab2176)
+        ;
+
+        
+    
+    
+            marker_7b2bd062ac9b37d54f14734e9046df2f.bindTooltip(
+                `<div>
+                     H018 - Eswar Eye and ENT Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_7b2bd062ac9b37d54f14734e9046df2f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_7b2bd062ac9b37d54f14734e9046df2f.setIcon(icon_53f07295b15a48374ebabc5e41f4e3c0);
+            
+    
+            var marker_2b1de12889031c31daf3f92885e763f0 = L.marker(
+                [9.364652588773776, 78.83320123068678],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_312bf980ba6ff8e23106ff2a69ad7d55 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_abe78f8dde220b0d8bb2e4da7c6a041a = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_15ffc9dc8eadf1f3b6f3642f0579bc3d = $(`<div id="html_15ffc9dc8eadf1f3b6f3642f0579bc3d" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Kanagamani Hospital</h4>       <b>Hospital ID:</b> H019<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> General Surgery / General Medicine / Gynaecology<br>       <b>Town:</b> Ramanathapuram<br>       <b>Address:</b> 58, G.H. Road, Ramanathapuram, Tamil Nadu 623501<br>       <b>Phone:</b> 04567-221201<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_abe78f8dde220b0d8bb2e4da7c6a041a.setContent(html_15ffc9dc8eadf1f3b6f3642f0579bc3d);
+            
+        
+
+        marker_2b1de12889031c31daf3f92885e763f0.bindPopup(popup_abe78f8dde220b0d8bb2e4da7c6a041a)
+        ;
+
+        
+    
+    
+            marker_2b1de12889031c31daf3f92885e763f0.bindTooltip(
+                `<div>
+                     H019 - Kanagamani Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_2b1de12889031c31daf3f92885e763f0.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2b1de12889031c31daf3f92885e763f0.setIcon(icon_312bf980ba6ff8e23106ff2a69ad7d55);
+            
+    
+            var marker_766b1d21bcf2300a5c180e99f326fb52 = L.marker(
+                [9.36761013995628, 78.83614696474174],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_ff5b9e966902b43466c214e5d5bc0530 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d4170881fec5d667eadf0db45c8bc142 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_542df752a8551f223f7ef4a2e2c11745 = $(`<div id="html_542df752a8551f223f7ef4a2e2c11745" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Shifan Hospital</h4>       <b>Hospital ID:</b> H020<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> General Surgery / General Medicine / Gynaecology<br>       <b>Town:</b> Ramanathapuram<br>       <b>Address:</b> 92/1, 93, Devipattinam Road, Ramanathapuram, Tamil Nadu 623501<br>       <b>Phone:</b> 04567-223052<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_d4170881fec5d667eadf0db45c8bc142.setContent(html_542df752a8551f223f7ef4a2e2c11745);
+            
+        
+
+        marker_766b1d21bcf2300a5c180e99f326fb52.bindPopup(popup_d4170881fec5d667eadf0db45c8bc142)
+        ;
+
+        
+    
+    
+            marker_766b1d21bcf2300a5c180e99f326fb52.bindTooltip(
+                `<div>
+                     H020 - Shifan Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_766b1d21bcf2300a5c180e99f326fb52.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_766b1d21bcf2300a5c180e99f326fb52.setIcon(icon_ff5b9e966902b43466c214e5d5bc0530);
+            
+    
+            var marker_0c0bed9340c883cfdb79d284d3d70df9 = L.marker(
+                [9.369768299555428, 78.83626931534339],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_94ad573342af4bb79b8d60042cfa6fe6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5978416752c9caae2e42d13add5575d3 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_7b57c7451077ed74a64d8410db9c47f6 = $(`<div id="html_7b57c7451077ed74a64d8410db9c47f6" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Sri Annamalai Shivani Hospital</h4>       <b>Hospital ID:</b> H021<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> General Surgery / General Medicine / Gynaecology<br>       <b>Town:</b> Ramanathapuram<br>       <b>Address:</b> 20, Sigil Raja Street, Kenikarai, Ramanathapuram, Tamil Nadu 623504<br>       <b>Phone:</b> 04567-223058 / 223059<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_5978416752c9caae2e42d13add5575d3.setContent(html_7b57c7451077ed74a64d8410db9c47f6);
+            
+        
+
+        marker_0c0bed9340c883cfdb79d284d3d70df9.bindPopup(popup_5978416752c9caae2e42d13add5575d3)
+        ;
+
+        
+    
+    
+            marker_0c0bed9340c883cfdb79d284d3d70df9.bindTooltip(
+                `<div>
+                     H021 - Sri Annamalai Shivani Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_0c0bed9340c883cfdb79d284d3d70df9.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0c0bed9340c883cfdb79d284d3d70df9.setIcon(icon_94ad573342af4bb79b8d60042cfa6fe6);
+            
+    
+            var marker_9f4c6128ae732fdabfb7cd0ac0e1c8ae = L.marker(
+                [9.367947815052215, 78.82968338465662],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_b5a1dbf655ea6948cb26b8762b301d4c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_31c69d2cfd6b0d2bae250ee3d2cf680c = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_9e7dea1a2e84c6d555767ea20f8ab9f6 = $(`<div id="html_9e7dea1a2e84c6d555767ea20f8ab9f6" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Vasan Eye Care Hospital - Ramanathapuram</h4>       <b>Hospital ID:</b> H022<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> Ophthalmology / Eye Care<br>       <b>Town:</b> Ramanathapuram<br>       <b>Address:</b> No. 78/143, Salai Street, Chalai Bazar, Ramanathapuram, Tamil Nadu 623501<br>       <b>Phone:</b> 1800 571 2222<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_31c69d2cfd6b0d2bae250ee3d2cf680c.setContent(html_9e7dea1a2e84c6d555767ea20f8ab9f6);
+            
+        
+
+        marker_9f4c6128ae732fdabfb7cd0ac0e1c8ae.bindPopup(popup_31c69d2cfd6b0d2bae250ee3d2cf680c)
+        ;
+
+        
+    
+    
+            marker_9f4c6128ae732fdabfb7cd0ac0e1c8ae.bindTooltip(
+                `<div>
+                     H022 - Vasan Eye Care Hospital - Ramanathapuram
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_9f4c6128ae732fdabfb7cd0ac0e1c8ae.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_9f4c6128ae732fdabfb7cd0ac0e1c8ae.setIcon(icon_b5a1dbf655ea6948cb26b8762b301d4c);
+            
+    
+            var marker_e982731f1dc494d11c4112cf85798689 = L.marker(
+                [9.363839447787486, 78.83271403122272],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_c07f270281981b0d64c496fe65fbf666 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7fa278e72f9f92cb49a4f06715a764e2 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_9feb0646e130e66cdb2c8a4cc5aabe51 = $(`<div id="html_9feb0646e130e66cdb2c8a4cc5aabe51" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Annai Eye Hospital</h4>       <b>Hospital ID:</b> H023<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> Ophthalmology<br>       <b>Town:</b> Ramanathapuram<br>       <b>Address:</b> 69, G.H. Road, Chalai Bazar, Ramanathapuram, Tamil Nadu 623502<br>       <b>Phone:</b> 73735 03959<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_7fa278e72f9f92cb49a4f06715a764e2.setContent(html_9feb0646e130e66cdb2c8a4cc5aabe51);
+            
+        
+
+        marker_e982731f1dc494d11c4112cf85798689.bindPopup(popup_7fa278e72f9f92cb49a4f06715a764e2)
+        ;
+
+        
+    
+    
+            marker_e982731f1dc494d11c4112cf85798689.bindTooltip(
+                `<div>
+                     H023 - Annai Eye Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_e982731f1dc494d11c4112cf85798689.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e982731f1dc494d11c4112cf85798689.setIcon(icon_c07f270281981b0d64c496fe65fbf666);
+            
+    
+            var marker_f2684694ef7c8a79394b8b17cf132e72 = L.marker(
+                [9.361799062574569, 78.83391562883584],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_487b07888947f8ec3f6ffb08c94ed0db = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a86a614abadf9bee413c141efd192dea = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_4de6080d02af60f5e1869d380fd5f2a2 = $(`<div id="html_4de6080d02af60f5e1869d380fd5f2a2" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Sai Eye Care</h4>       <b>Hospital ID:</b> H024<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> Ophthalmology / Eye Care<br>       <b>Town:</b> Ramanathapuram<br>       <b>Address:</b> Plot No. 63, R.R. Sethupathy Nagar, Chalai Bazar, Ramanathapuram, Tamil Nadu 623502<br>       <b>Phone:</b> 99404 36627<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_a86a614abadf9bee413c141efd192dea.setContent(html_4de6080d02af60f5e1869d380fd5f2a2);
+            
+        
+
+        marker_f2684694ef7c8a79394b8b17cf132e72.bindPopup(popup_a86a614abadf9bee413c141efd192dea)
+        ;
+
+        
+    
+    
+            marker_f2684694ef7c8a79394b8b17cf132e72.bindTooltip(
+                `<div>
+                     H024 - Sai Eye Care
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_f2684694ef7c8a79394b8b17cf132e72.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f2684694ef7c8a79394b8b17cf132e72.setIcon(icon_487b07888947f8ec3f6ffb08c94ed0db);
+            
+    
+            var marker_0764f6832ddf170239112bef031a3b2e = L.marker(
+                [9.369258728536336, 78.83751411534337],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_abb9408877d2ec23e5e4e983532ceed2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7d6e430e478b441279c7108c1b8dd633 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_337185cb66e39d3cc5b591cea2cbb6cf = $(`<div id="html_337185cb66e39d3cc5b591cea2cbb6cf" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Prasanna - Pandian Heart Speciality Clinic</h4>       <b>Hospital ID:</b> H025<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> Cardiology / Heart Specialist<br>       <b>Town:</b> Ramanathapuram<br>       <b>Address:</b> Madhuraiyar Street, D.D. Vinayagar area, Ramanathapuram, Tamil Nadu 623504<br>       <b>Phone:</b> 99436 39996<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_7d6e430e478b441279c7108c1b8dd633.setContent(html_337185cb66e39d3cc5b591cea2cbb6cf);
+            
+        
+
+        marker_0764f6832ddf170239112bef031a3b2e.bindPopup(popup_7d6e430e478b441279c7108c1b8dd633)
+        ;
+
+        
+    
+    
+            marker_0764f6832ddf170239112bef031a3b2e.bindTooltip(
+                `<div>
+                     H025 - Prasanna - Pandian Heart Speciality Clinic
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_0764f6832ddf170239112bef031a3b2e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0764f6832ddf170239112bef031a3b2e.setIcon(icon_abb9408877d2ec23e5e4e983532ceed2);
+            
+    
+            var marker_5c1018926a85bf79883dc077c6eab3d9 = L.marker(
+                [9.364285384882765, 78.83877223854215],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_fc693ef724a9b47b414712197288ee64 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_af8d25af42203847ca4214e8a2e2d668 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_0a876ec396f0a7ccf9215b9b7a3ff9fe = $(`<div id="html_0a876ec396f0a7ccf9215b9b7a3ff9fe" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Rasi Hospital &amp; Orthopedic Speciality Center</h4>       <b>Hospital ID:</b> H026<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> Orthopaedics / Surgery / General<br>       <b>Town:</b> Ramanathapuram<br>       <b>Address:</b> 31, Durairaj Chathira Street, Velipattinam, Ramanathapuram, Tamil Nadu 623504<br>       <b>Phone:</b> 98424 02549<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_af8d25af42203847ca4214e8a2e2d668.setContent(html_0a876ec396f0a7ccf9215b9b7a3ff9fe);
+            
+        
+
+        marker_5c1018926a85bf79883dc077c6eab3d9.bindPopup(popup_af8d25af42203847ca4214e8a2e2d668)
+        ;
+
+        
+    
+    
+            marker_5c1018926a85bf79883dc077c6eab3d9.bindTooltip(
+                `<div>
+                     H026 - Rasi Hospital & Orthopedic Speciality Center
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_5c1018926a85bf79883dc077c6eab3d9.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5c1018926a85bf79883dc077c6eab3d9.setIcon(icon_fc693ef724a9b47b414712197288ee64);
+            
+    
+            var marker_8448f3e3e8c3d9196f45b30dc1919574 = L.marker(
+                [9.365769873847809, 78.82377417116415],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_02756e42de40df5468fa43a9b263f674 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9c2c3d35e7c9f4207ba344581d9e4e2a = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ad792a09953f2148b112641247896e3f = $(`<div id="html_ad792a09953f2148b112641247896e3f" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Siddharth Ortho Care Hospital</h4>       <b>Hospital ID:</b> H027<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> Orthopaedics / Trauma<br>       <b>Town:</b> Ramanathapuram<br>       <b>Address:</b> No. 55/2, Local Fund Road, Madurai-Rameswaram Hwy, Ramanathapuram, Tamil Nadu 623501<br>       <b>Phone:</b> 63824 85132<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_9c2c3d35e7c9f4207ba344581d9e4e2a.setContent(html_ad792a09953f2148b112641247896e3f);
+            
+        
+
+        marker_8448f3e3e8c3d9196f45b30dc1919574.bindPopup(popup_9c2c3d35e7c9f4207ba344581d9e4e2a)
+        ;
+
+        
+    
+    
+            marker_8448f3e3e8c3d9196f45b30dc1919574.bindTooltip(
+                `<div>
+                     H027 - Siddharth Ortho Care Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_8448f3e3e8c3d9196f45b30dc1919574.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_8448f3e3e8c3d9196f45b30dc1919574.setIcon(icon_02756e42de40df5468fa43a9b263f674);
+            
+    
+            var marker_3beb3476aac19d2c55133bf1aa3794d7 = L.marker(
+                [9.36192450466234, 78.83239028650753],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_8f70cb8ae128f4bfff8dc4f44389247b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4e7810ca66e1fb90122e8fbea6e1fcb6 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5d683c53cab35583afcd880ac9adefa0 = $(`<div id="html_5d683c53cab35583afcd880ac9adefa0" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Gani Hospital</h4>       <b>Hospital ID:</b> H028<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> Multi-specialty / Maternity / Paediatrics<br>       <b>Town:</b> Ramanathapuram<br>       <b>Address:</b> Old Bus Stand Road, Ganthi Nagar, Ramanathapuram, Tamil Nadu 623502<br>       <b>Phone:</b> 94443 41253<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_4e7810ca66e1fb90122e8fbea6e1fcb6.setContent(html_5d683c53cab35583afcd880ac9adefa0);
+            
+        
+
+        marker_3beb3476aac19d2c55133bf1aa3794d7.bindPopup(popup_4e7810ca66e1fb90122e8fbea6e1fcb6)
+        ;
+
+        
+    
+    
+            marker_3beb3476aac19d2c55133bf1aa3794d7.bindTooltip(
+                `<div>
+                     H028 - Gani Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_3beb3476aac19d2c55133bf1aa3794d7.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_3beb3476aac19d2c55133bf1aa3794d7.setIcon(icon_8f70cb8ae128f4bfff8dc4f44389247b);
+            
+    
+            var marker_615853687e242e00dfc4b5c5d59306af = L.marker(
+                [9.363116061611729, 78.84756186931322],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_21f1e5194da8c97ab1619c3c130715d7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d70239ddf10d8b8d3a7043e18b88297e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_65006453225ecf17deb187f240df7561 = $(`<div id="html_65006453225ecf17deb187f240df7561" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Sathya Hospital Ramanathapuram</h4>       <b>Hospital ID:</b> H029<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> Multi-specialty / Advanced Laparoscopy<br>       <b>Town:</b> Ramanathapuram<br>       <b>Address:</b> Mandapam Road, Om Sakthi Nagar, Bharathi Nagar, Sakkarakottai, Pattinamkathan, Tamil Nadu 623504<br>       <b>Phone:</b> 99445 88208<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_d70239ddf10d8b8d3a7043e18b88297e.setContent(html_65006453225ecf17deb187f240df7561);
+            
+        
+
+        marker_615853687e242e00dfc4b5c5d59306af.bindPopup(popup_d70239ddf10d8b8d3a7043e18b88297e)
+        ;
+
+        
+    
+    
+            marker_615853687e242e00dfc4b5c5d59306af.bindTooltip(
+                `<div>
+                     H029 - Sathya Hospital Ramanathapuram
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_615853687e242e00dfc4b5c5d59306af.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_615853687e242e00dfc4b5c5d59306af.setIcon(icon_21f1e5194da8c97ab1619c3c130715d7);
+            
+    
+            var marker_df9e215f54ce60e14494f14d61d8e3a7 = L.marker(
+                [9.367196958627384, 78.83373931349244],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_4507e19c0195d286b754e655e1501a1d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_01e026fd3ccf9f0714ee26e4fc985512 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_69563f1c4b795647d9ac3d4d75f9273d = $(`<div id="html_69563f1c4b795647d9ac3d4d75f9273d" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>ALFA Dental Clinic</h4>       <b>Hospital ID:</b> H030<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> Dental / Implants / Orthodontics<br>       <b>Town:</b> Ramanathapuram<br>       <b>Address:</b> Vandikkara Street, opposite Sub-Register Office, Chalai Bazar, Ramanathapuram, Tamil Nadu 623501<br>       <b>Phone:</b> 95008 18490<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_01e026fd3ccf9f0714ee26e4fc985512.setContent(html_69563f1c4b795647d9ac3d4d75f9273d);
+            
+        
+
+        marker_df9e215f54ce60e14494f14d61d8e3a7.bindPopup(popup_01e026fd3ccf9f0714ee26e4fc985512)
+        ;
+
+        
+    
+    
+            marker_df9e215f54ce60e14494f14d61d8e3a7.bindTooltip(
+                `<div>
+                     H030 - ALFA Dental Clinic
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_df9e215f54ce60e14494f14d61d8e3a7.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_df9e215f54ce60e14494f14d61d8e3a7.setIcon(icon_4507e19c0195d286b754e655e1501a1d);
+            
+    
+            var marker_a3011b9b85eab35b99a0f227a128a365 = L.marker(
+                [9.369763128154327, 78.83695327116415],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_dc5a43618668abae5e78af0bac44190d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_320fbcd15040c6ef0e8a69c2206e47a7 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_896627db88bb138c250c31e261ddc949 = $(`<div id="html_896627db88bb138c250c31e261ddc949" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>MS Expert Dental Care Clinic</h4>       <b>Hospital ID:</b> H031<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> Dental / Implants / Orthodontics<br>       <b>Town:</b> Ramanathapuram<br>       <b>Address:</b> 122, Devipattinam Road, near Kenikarai Bus Stop, VSR Tower, Ramanathapuram, Tamil Nadu 623504<br>       <b>Phone:</b> 99527 66666<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_320fbcd15040c6ef0e8a69c2206e47a7.setContent(html_896627db88bb138c250c31e261ddc949);
+            
+        
+
+        marker_a3011b9b85eab35b99a0f227a128a365.bindPopup(popup_320fbcd15040c6ef0e8a69c2206e47a7)
+        ;
+
+        
+    
+    
+            marker_a3011b9b85eab35b99a0f227a128a365.bindTooltip(
+                `<div>
+                     H031 - MS Expert Dental Care Clinic
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_a3011b9b85eab35b99a0f227a128a365.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_a3011b9b85eab35b99a0f227a128a365.setIcon(icon_dc5a43618668abae5e78af0bac44190d);
+            
+    
+            var marker_53bfad8639c81f61aa59ff257d46e783 = L.marker(
+                [9.370106199426543, 78.83424667116415],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_a52fc67e96bf6fcd15d0bd24f270c974 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f0086b675eeac8281273ceac5a2d27d0 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_a7a015e8af59465ad56bfb618ea962e5 = $(`<div id="html_a7a015e8af59465ad56bfb618ea962e5" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Yogasudha Dental Care</h4>       <b>Hospital ID:</b> H032<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> Dental / Implants / Invisalign / Root Canal<br>       <b>Town:</b> Ramanathapuram<br>       <b>Address:</b> 104G, Swami Vivekananthar Street, Faisal Nagar, Ramanathapuram, Tamil Nadu 623504<br>       <b>Phone:</b> 78717 37474<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_f0086b675eeac8281273ceac5a2d27d0.setContent(html_a7a015e8af59465ad56bfb618ea962e5);
+            
+        
+
+        marker_53bfad8639c81f61aa59ff257d46e783.bindPopup(popup_f0086b675eeac8281273ceac5a2d27d0)
+        ;
+
+        
+    
+    
+            marker_53bfad8639c81f61aa59ff257d46e783.bindTooltip(
+                `<div>
+                     H032 - Yogasudha Dental Care
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_53bfad8639c81f61aa59ff257d46e783.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_53bfad8639c81f61aa59ff257d46e783.setIcon(icon_a52fc67e96bf6fcd15d0bd24f270c974);
+            
+    
+            var marker_a0db6a25d54372c2b45a7159deb7ba32 = L.marker(
+                [9.540142559667824, 78.59152972689662],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_9870711ebb6589c72bf46a997bfa5592 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b74b88cec6a8ddc38a2014373223e528 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_89ae196749e2c0d6f9f39e17151b60d5 = $(`<div id="html_89ae196749e2c0d6f9f39e17151b60d5" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Vasan Eye Care Hospital - Paramakudi</h4>       <b>Hospital ID:</b> H033<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> Ophthalmology / Eye Care<br>       <b>Town:</b> Paramakudi<br>       <b>Address:</b> No. 6, 262/D, Railway Feeder Road, Ponnaya Puram, Paramakudi, Tamil Nadu 623707<br>       <b>Phone:</b> 1800 571 2222<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_b74b88cec6a8ddc38a2014373223e528.setContent(html_89ae196749e2c0d6f9f39e17151b60d5);
+            
+        
+
+        marker_a0db6a25d54372c2b45a7159deb7ba32.bindPopup(popup_b74b88cec6a8ddc38a2014373223e528)
+        ;
+
+        
+    
+    
+            marker_a0db6a25d54372c2b45a7159deb7ba32.bindTooltip(
+                `<div>
+                     H033 - Vasan Eye Care Hospital - Paramakudi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_a0db6a25d54372c2b45a7159deb7ba32.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_a0db6a25d54372c2b45a7159deb7ba32.setIcon(icon_9870711ebb6589c72bf46a997bfa5592);
+            
+    
+            var marker_06edcb057b0fe02adf29bc09a0e723aa = L.marker(
+                [9.543933665749414, 78.59162001534338],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_32668cf60b9433ce7f78061803b4fd1d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4c3d414fa451c619cf571c430ffaf2d7 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_fe8c097e45455099af667c4358703ee2 = $(`<div id="html_fe8c097e45455099af667c4358703ee2" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Sankara Vision Centre Paramakudi</h4>       <b>Hospital ID:</b> H034<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> Primary Eye Care / Vision Centre<br>       <b>Town:</b> Paramakudi<br>       <b>Address:</b> 5/327, Soukathali Street, Chinnakadai, Paramakudi, Tamil Nadu 623707<br>       <b>Phone:</b> 04564-228330<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_4c3d414fa451c619cf571c430ffaf2d7.setContent(html_fe8c097e45455099af667c4358703ee2);
+            
+        
+
+        marker_06edcb057b0fe02adf29bc09a0e723aa.bindPopup(popup_4c3d414fa451c619cf571c430ffaf2d7)
+        ;
+
+        
+    
+    
+            marker_06edcb057b0fe02adf29bc09a0e723aa.bindTooltip(
+                `<div>
+                     H034 - Sankara Vision Centre Paramakudi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_06edcb057b0fe02adf29bc09a0e723aa.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_06edcb057b0fe02adf29bc09a0e723aa.setIcon(icon_32668cf60b9433ce7f78061803b4fd1d);
+            
+    
+            var marker_c702ddc7f104dc9ccdc5cad29dc0d7af = L.marker(
+                [9.55106410234464, 78.5868837423283],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_a6c96f1f7962c1a84a32951388c08bf6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_253693b538b64b665b019def5f3ae69a = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_fbbdc5b294cc3cde8d382e7de45dd859 = $(`<div id="html_fbbdc5b294cc3cde8d382e7de45dd859" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Jeevan Hospital</h4>       <b>Hospital ID:</b> H035<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> Multi-specialty / Cardiology / Dialysis / Orthopaedics<br>       <b>Town:</b> Paramakudi<br>       <b>Address:</b> Pandian Street, opposite Sub-Registrar Office, Attupalam, Paramakudi, Tamil Nadu 623707<br>       <b>Phone:</b> 04564-222020<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_253693b538b64b665b019def5f3ae69a.setContent(html_fbbdc5b294cc3cde8d382e7de45dd859);
+            
+        
+
+        marker_c702ddc7f104dc9ccdc5cad29dc0d7af.bindPopup(popup_253693b538b64b665b019def5f3ae69a)
+        ;
+
+        
+    
+    
+            marker_c702ddc7f104dc9ccdc5cad29dc0d7af.bindTooltip(
+                `<div>
+                     H035 - Jeevan Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_c702ddc7f104dc9ccdc5cad29dc0d7af.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c702ddc7f104dc9ccdc5cad29dc0d7af.setIcon(icon_a6c96f1f7962c1a84a32951388c08bf6);
+            
+    
+            var marker_a31039788851751f7f73888eb3c3fe6e = L.marker(
+                [9.549595323090076, 78.58895791625855],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_c868f54456c37c7b4cecd52aebfff5e9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1d86871fad27390c51acb8cc6c1d598e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_2bfc743c9814d6d9a56fb5c322408053 = $(`<div id="html_2bfc743c9814d6d9a56fb5c322408053" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Dr. N.R. Krishnamoorthy Dental Hospital</h4>       <b>Hospital ID:</b> H036<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> Dental<br>       <b>Town:</b> Paramakudi<br>       <b>Address:</b> Madurai-Rameshwaram Road, Paramakudi, Tamil Nadu 623707<br>       <b>Phone:</b> Not available<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_1d86871fad27390c51acb8cc6c1d598e.setContent(html_2bfc743c9814d6d9a56fb5c322408053);
+            
+        
+
+        marker_a31039788851751f7f73888eb3c3fe6e.bindPopup(popup_1d86871fad27390c51acb8cc6c1d598e)
+        ;
+
+        
+    
+    
+            marker_a31039788851751f7f73888eb3c3fe6e.bindTooltip(
+                `<div>
+                     H036 - Dr. N.R. Krishnamoorthy Dental Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_a31039788851751f7f73888eb3c3fe6e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_a31039788851751f7f73888eb3c3fe6e.setIcon(icon_c868f54456c37c7b4cecd52aebfff5e9);
+            
+    
+            var marker_982564d3e61c4ebf783e00ca55953d61 = L.marker(
+                [9.547307442033699, 78.59980831459374],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_cab2e2bd2c60580dcc45ad935aa7147e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6ab6921b55bcdf7676a381dfdb329660 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_210daf56e62224169d21f2a0592ae531 = $(`<div id="html_210daf56e62224169d21f2a0592ae531" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Dr. Varadharajan Dental Hospital</h4>       <b>Hospital ID:</b> H037<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> Dental<br>       <b>Town:</b> Paramakudi<br>       <b>Address:</b> Madurai-Rameshwaram Road, Paramakudi, Tamil Nadu 623707<br>       <b>Phone:</b> Not available<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_6ab6921b55bcdf7676a381dfdb329660.setContent(html_210daf56e62224169d21f2a0592ae531);
+            
+        
+
+        marker_982564d3e61c4ebf783e00ca55953d61.bindPopup(popup_6ab6921b55bcdf7676a381dfdb329660)
+        ;
+
+        
+    
+    
+            marker_982564d3e61c4ebf783e00ca55953d61.bindTooltip(
+                `<div>
+                     H037 - Dr. Varadharajan Dental Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_982564d3e61c4ebf783e00ca55953d61.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_982564d3e61c4ebf783e00ca55953d61.setIcon(icon_cab2e2bd2c60580dcc45ad935aa7147e);
+            
+    
+            var marker_650054d3eb143b8e85ae1f04c371661c = L.marker(
+                [9.550519743096661, 78.5858253576717],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_e35ebc3f77199edee2d4a61782351406 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2206627d271b69fba1721d83e0a79d3d = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_8303c53d2fb73e56875f5e72e8c3772a = $(`<div id="html_8303c53d2fb73e56875f5e72e8c3772a" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Dr. Muralidharan Eye Hospital</h4>       <b>Hospital ID:</b> H038<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> Ophthalmology<br>       <b>Town:</b> Paramakudi<br>       <b>Address:</b> Gandhiji Road, Paramakudi, Tamil Nadu 623707<br>       <b>Phone:</b> Not available<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_2206627d271b69fba1721d83e0a79d3d.setContent(html_8303c53d2fb73e56875f5e72e8c3772a);
+            
+        
+
+        marker_650054d3eb143b8e85ae1f04c371661c.bindPopup(popup_2206627d271b69fba1721d83e0a79d3d)
+        ;
+
+        
+    
+    
+            marker_650054d3eb143b8e85ae1f04c371661c.bindTooltip(
+                `<div>
+                     H038 - Dr. Muralidharan Eye Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_650054d3eb143b8e85ae1f04c371661c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_650054d3eb143b8e85ae1f04c371661c.setIcon(icon_e35ebc3f77199edee2d4a61782351406);
+            
+    
+            var marker_1cda46d833f2ec529216a76b93822be2 = L.marker(
+                [9.232211056658008, 78.78391956931321],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_01a90cc1b9be59d6c84304b743e95e3f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f3e24fc881e6fef1ea41c0fd3f050a57 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_273363ed6d6bb4e895960834e02e56a9 = $(`<div id="html_273363ed6d6bb4e895960834e02e56a9" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Yousuf Zulaikha Hospital</h4>       <b>Hospital ID:</b> H041<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> General Hospital<br>       <b>Town:</b> Keelakarai<br>       <b>Address:</b> Vallal Seethakathi Salai, Keelakarai, Tamil Nadu 623517<br>       <b>Phone:</b> 04567-243764<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_f3e24fc881e6fef1ea41c0fd3f050a57.setContent(html_273363ed6d6bb4e895960834e02e56a9);
+            
+        
+
+        marker_1cda46d833f2ec529216a76b93822be2.bindPopup(popup_f3e24fc881e6fef1ea41c0fd3f050a57)
+        ;
+
+        
+    
+    
+            marker_1cda46d833f2ec529216a76b93822be2.bindTooltip(
+                `<div>
+                     H041 - Yousuf Zulaikha Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_1cda46d833f2ec529216a76b93822be2.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_1cda46d833f2ec529216a76b93822be2.setIcon(icon_01a90cc1b9be59d6c84304b743e95e3f);
+            
+    
+            var marker_3269d6a935a09bcf428c8d7939de64eb = L.marker(
+                [9.230669038492774, 78.78799825767169],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_de048b067eddcb46c3b3e9344ebe8a50 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d7bfd5321e7309d9f74372e3225c042e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_050f228cf7dce7f2d4d448549446affd = $(`<div id="html_050f228cf7dce7f2d4d448549446affd" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Keelakarai Mission Hospital</h4>       <b>Hospital ID:</b> H042<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> General Hospital<br>       <b>Town:</b> Keelakarai<br>       <b>Address:</b> East Street, Keelakarai, Tamil Nadu 623517<br>       <b>Phone:</b> Not available<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_d7bfd5321e7309d9f74372e3225c042e.setContent(html_050f228cf7dce7f2d4d448549446affd);
+            
+        
+
+        marker_3269d6a935a09bcf428c8d7939de64eb.bindPopup(popup_d7bfd5321e7309d9f74372e3225c042e)
+        ;
+
+        
+    
+    
+            marker_3269d6a935a09bcf428c8d7939de64eb.bindTooltip(
+                `<div>
+                     H042 - Keelakarai Mission Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_3269d6a935a09bcf428c8d7939de64eb.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_3269d6a935a09bcf428c8d7939de64eb.setIcon(icon_de048b067eddcb46c3b3e9344ebe8a50);
+            
+    
+            var marker_cbcde3ff6b9f2fc265cecfcf363fb932 = L.marker(
+                [9.348895408644788, 78.51437791534339],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_99a845dedffea62e6a24c71e023b9fdb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e9e313e22b8c241f2faee29cb1d2f3ed = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_cbfcda743cb7c90c4d869a4a8f9a1cca = $(`<div id="html_cbfcda743cb7c90c4d869a4a8f9a1cca" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Aravind Vision Centre - Mudukulathur</h4>       <b>Hospital ID:</b> H043<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> Primary Eye Care / Vision Centre<br>       <b>Town:</b> Mudukulathur<br>       <b>Address:</b> 14/16, Swamigal Madam Street, near Government Hospital, Mudukulathur, Tamil Nadu 623704<br>       <b>Phone:</b> 04576-299199<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_e9e313e22b8c241f2faee29cb1d2f3ed.setContent(html_cbfcda743cb7c90c4d869a4a8f9a1cca);
+            
+        
+
+        marker_cbcde3ff6b9f2fc265cecfcf363fb932.bindPopup(popup_e9e313e22b8c241f2faee29cb1d2f3ed)
+        ;
+
+        
+    
+    
+            marker_cbcde3ff6b9f2fc265cecfcf363fb932.bindTooltip(
+                `<div>
+                     H043 - Aravind Vision Centre - Mudukulathur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_cbcde3ff6b9f2fc265cecfcf363fb932.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_cbcde3ff6b9f2fc265cecfcf363fb932.setIcon(icon_99a845dedffea62e6a24c71e023b9fdb);
+            
+    
+            var marker_3d6a558d7b2e56a2b41d835a68e2ba58 = L.marker(
+                [9.416492438879292, 78.36599042221455],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_279f0b940343aa539f1bbe27701a1b33 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_99f640839b76136ae112e3db801dd2a7 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5029c5c5f25b58c537338bd9fbd47c92 = $(`<div id="html_5029c5c5f25b58c537338bd9fbd47c92" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>Aravind Vision Centre - Kamuthi</h4>       <b>Hospital ID:</b> H044<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> Primary Eye Care / Vision Centre<br>       <b>Town:</b> Kamuthi<br>       <b>Address:</b> Opposite Government Hospital, Aruppukottai-Valinokkam Road, Kamuthi, Tamil Nadu 623603<br>       <b>Phone:</b> 04576-224225<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_99f640839b76136ae112e3db801dd2a7.setContent(html_5029c5c5f25b58c537338bd9fbd47c92);
+            
+        
+
+        marker_3d6a558d7b2e56a2b41d835a68e2ba58.bindPopup(popup_99f640839b76136ae112e3db801dd2a7)
+        ;
+
+        
+    
+    
+            marker_3d6a558d7b2e56a2b41d835a68e2ba58.bindTooltip(
+                `<div>
+                     H044 - Aravind Vision Centre - Kamuthi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_3d6a558d7b2e56a2b41d835a68e2ba58.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_3d6a558d7b2e56a2b41d835a68e2ba58.setIcon(icon_279f0b940343aa539f1bbe27701a1b33);
+            
+    
+            var marker_1ac088284d6e8af35653286e5f7ee318 = L.marker(
+                [9.415329795947704, 78.36729302883586],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_1a01e343c2ab043cb8c7ead9904934f5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c5869542d04c815b83d145cb36a95b22 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_099f5eb07c88bc8b1b39e8c980e1c073 = $(`<div id="html_099f5eb07c88bc8b1b39e8c980e1c073" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>PPS Hospital</h4>       <b>Hospital ID:</b> H045<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> Multi-specialty<br>       <b>Town:</b> Kamuthi<br>       <b>Address:</b> 9-4-3, G.T. Street, Kamuthi, Tamil Nadu 623603<br>       <b>Phone:</b> 04576-223984<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_c5869542d04c815b83d145cb36a95b22.setContent(html_099f5eb07c88bc8b1b39e8c980e1c073);
+            
+        
+
+        marker_1ac088284d6e8af35653286e5f7ee318.bindPopup(popup_c5869542d04c815b83d145cb36a95b22)
+        ;
+
+        
+    
+    
+            marker_1ac088284d6e8af35653286e5f7ee318.bindTooltip(
+                `<div>
+                     H045 - PPS Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_1ac088284d6e8af35653286e5f7ee318.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_1ac088284d6e8af35653286e5f7ee318.setIcon(icon_1a01e343c2ab043cb8c7ead9904934f5);
+            
+    
+            var marker_24b566df065b5b4edbfbbf3eb05154ce = L.marker(
+                [9.787184264549861, 78.91217546163568],
+                {
+}
+            ).addTo(marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095);
+        
+    
+            var icon_34ee215411826a409730a27a9144fffd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plus-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5eccf083f483655adb7631a0be96f8af = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_0c1c153d2aab7ecdb47e4c2e97acf163 = $(`<div id="html_0c1c153d2aab7ecdb47e4c2e97acf163" style="width: 100.0%; height: 100.0%;">     <div style="width:260px;font-family:Arial,sans-serif">       <h4>GoodLuck Hospital</h4>       <b>Hospital ID:</b> H046<br>       <b>Ownership:</b> Private<br>       <b>Category:</b> Multi-specialty<br>       <b>Town:</b> Thondi<br>       <b>Address:</b> Madurai Main Road, Bharathinagar, Thondi, Ramanathapuram District, Tamil Nadu 623407<br>       <b>Phone:</b> 78719 53006<br>       <b>Emergency:</b> Not available<br>       <b>ICU:</b> Not available<br>       <b>Bed capacity:</b> Not available<br>       <b>Status:</b> Coordinates recorded from Google Maps pin     </div>     </div>`)[0];
+                popup_5eccf083f483655adb7631a0be96f8af.setContent(html_0c1c153d2aab7ecdb47e4c2e97acf163);
+            
+        
+
+        marker_24b566df065b5b4edbfbbf3eb05154ce.bindPopup(popup_5eccf083f483655adb7631a0be96f8af)
+        ;
+
+        
+    
+    
+            marker_24b566df065b5b4edbfbbf3eb05154ce.bindTooltip(
+                `<div>
+                     H046 - GoodLuck Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_24b566df065b5b4edbfbbf3eb05154ce.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_24b566df065b5b4edbfbbf3eb05154ce.setIcon(icon_34ee215411826a409730a27a9144fffd);
+            
+    
+            marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095.addTo(map_1596154aeb6f1ed5bd38990c7a5ff53d);
+        
+    
+            map_1596154aeb6f1ed5bd38990c7a5ff53d.fitBounds(
+                [[9.5552752, 78.5754542], [9.3486953, 78.5146435], [9.282768, 79.312173], [9.7830202, 78.9193188], [9.4153993, 78.3662161], [9.2167901, 78.4953706], [9.234683, 78.786096], [9.2761714, 79.1355812], [9.3662843, 78.9499672], [9.362363, 78.832763], [9.365141, 78.823794], [9.369828, 78.832781], [9.365243, 78.819732], [9.361519004921721, 78.85356248650754], [9.371794583984554, 78.83880237116414], [9.363954289241832, 78.83335767301507], [9.364652588773776, 78.83320123068678], [9.36761013995628, 78.83614696474174], [9.369768299555428, 78.83626931534339], [9.367947815052215, 78.82968338465662], [9.363839447787486, 78.83271403122272], [9.361799062574569, 78.83391562883584], [9.369258728536336, 78.83751411534337], [9.364285384882765, 78.83877223854215], [9.365769873847809, 78.82377417116415], [9.36192450466234, 78.83239028650753], [9.363116061611729, 78.84756186931322], [9.367196958627384, 78.83373931349244], [9.369763128154327, 78.83695327116415], [9.370106199426543, 78.83424667116415], [9.540142559667824, 78.59152972689662], [9.543933665749414, 78.59162001534338], [9.55106410234464, 78.5868837423283], [9.549595323090076, 78.58895791625855], [9.547307442033699, 78.59980831459374], [9.550519743096661, 78.5858253576717], [9.232211056658008, 78.78391956931321], [9.230669038492774, 78.78799825767169], [9.348895408644788, 78.51437791534339], [9.416492438879292, 78.36599042221455], [9.415329795947704, 78.36729302883586], [9.787184264549861, 78.91217546163568]],
+                {}
+            );
+        
+    
+            var layer_control_eadfb68c696048467e72541a66adfbe8_layers = {
+                base_layers : {
+                },
+                overlays :  {
+                    "Verified hospitals" : marker_cluster_94e00f06dc4b2bd55dd48b3fb10e1095,
+                },
+            };
+            let layer_control_eadfb68c696048467e72541a66adfbe8 = L.control.layers(
+                layer_control_eadfb68c696048467e72541a66adfbe8_layers.base_layers,
+                layer_control_eadfb68c696048467e72541a66adfbe8_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_1596154aeb6f1ed5bd38990c7a5ff53d);
+
+        
+</script>
+</html>
