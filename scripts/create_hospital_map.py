@@ -41,7 +41,7 @@ for hospital in hospitals:
             f"Partial coordinates found for {hospital['hospital_id']}"
         )
 
-if len(mapped) != 42 or len(pending) != 4:
+if len(mapped) != 46 or len(pending) != 0:
     raise SystemExit(
         f"Unexpected counts: {len(mapped)} mapped, {len(pending)} pending"
     )
@@ -102,7 +102,7 @@ for h in mapped:
         icon=folium.Icon(color=color, icon="plus-sign", prefix="glyphicon")
     ).add_to(cluster)
 
-# Fit map to all 42 verified locations.
+# Fit map to all 46 verified locations.
 bounds = [[h["_lat"], h["_lon"]] for h in mapped]
 hospital_map.fit_bounds(bounds)
 
