@@ -1,6 +1,10 @@
-import csv
+﻿import csv
 import html
+import json
 import math
+import time
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 import folium
@@ -8,6 +12,8 @@ import folium
 BASE_DIR = Path(__file__).resolve().parents[1]
 CSV_PATH = BASE_DIR / "data" / "processed" / "hospitals_map.csv"
 OUTPUT = BASE_DIR / "outputs" / "nearest_hospitals.html"
+
+OSRM_BASE = "https://router.project-osrm.org"
 
 
 def haversine(lat1, lon1, lat2, lon2):
@@ -26,6 +32,24 @@ def haversine(lat1, lon1, lat2, lon2):
 
 def safe(value):
     return html.escape(str(value or "Unknown"))
+
+
+def osrm_request(service, coordinates, params=None):
+    coordinate_text = ";".join(
+        f"{lon},{lat}" for lat, lon in coordinates
+    )
+    query = urllib.parse.urlencode(params or {})
+    url = f"{OSRM_BASE}/{service}/v1/driving/{coordinate_text}"
+    if query:
+        url += f"?{query}"
+
+    request = urllib.request.Request(
+        url,
+        headers={"User-Agent": "RamanathapuramAmbulanceSystem/1.0"}
+    )
+
+    with urllib.request.urlopen(request, timeout=45) as response:
+        return json.loads(response.read().decode("utf-8"))
 
 
 def main():
@@ -70,9 +94,72 @@ def main():
     results.sort(key=lambda h: h["distance_km"])
     nearest = results[:5]
 
+    # Get road distance and duration for all five hospitals.
+    road_results = []
+    try:
+        coordinates = [(patient_lat, patient_lon)] + [
+            (h["_lat"], h["_lon"]) for h in nearest
+        ]
+
+        table = osrm_request(
+            "table",
+            coordinates,
+            {"annotations": "distance,duration"}
+        )
+
+        if table.get("code") != "Ok":
+            raise RuntimeError(table.get("message", "OSRM table error"))
+
+        distances = table["distances"][0][1:]
+        durations = table["durations"][0][1:]
+
+        for h, distance, duration in zip(nearest, distances, durations):
+            if distance is None or duration is None:
+                raise RuntimeError(
+                    f"No road route available for {h['hospital_id']}"
+                )
+
+            h["road_distance_km"] = distance / 1000
+            h["travel_minutes"] = duration / 60
+            road_results.append(h)
+
+        print("\nRoad distances and travel times calculated.")
+
+    except Exception as exc:
+        raise SystemExit(
+            f"Unable to calculate road routes: {exc}\n"
+            "Please check your internet connection and try again."
+        )
+
+    # Select the hospital with the shortest road travel time.
+    best = min(road_results, key=lambda h: h["travel_minutes"])
+
+    # Get actual road geometry for the selected hospital.
+    route = osrm_request(
+        "route",
+        [
+            (patient_lat, patient_lon),
+            (best["_lat"], best["_lon"])
+        ],
+        {"overview": "full", "geometries": "geojson", "steps": "false"}
+    )
+
+    if route.get("code") != "Ok" or not route.get("routes"):
+        raise SystemExit("Unable to retrieve the selected hospital road route.")
+
+    route_data = route["routes"][0]
+    route_coordinates = [
+        [lat, lon]
+        for lon, lat in route_data["geometry"]["coordinates"]
+    ]
+
+    # Use route service values for the selected hospital.
+    best["road_distance_km"] = route_data["distance"] / 1000
+    best["travel_minutes"] = route_data["duration"] / 60
+
     hospital_map = folium.Map(
         location=[patient_lat, patient_lon],
-        zoom_start=13,
+        zoom_start=11,
         control_scale=True,
         tiles=None
     )
@@ -87,6 +174,18 @@ def main():
         max_zoom=20
     ).add_to(hospital_map)
 
+    # Draw the selected hospital's road route.
+    folium.PolyLine(
+        route_coordinates,
+        color="#0066ff",
+        weight=6,
+        opacity=0.85,
+        tooltip=(
+            f"Fastest estimated route: {best['road_distance_km']:.2f} km, "
+            f"{best['travel_minutes']:.1f} minutes"
+        )
+    ).add_to(hospital_map)
+
     folium.Marker(
         [patient_lat, patient_lon],
         tooltip="Patient Location",
@@ -97,14 +196,24 @@ def main():
     colors = ["blue", "green", "purple", "orange", "darkred"]
 
     for index, h in enumerate(nearest, 1):
+        selected_label = (
+            "<br><b>Recommended by shortest road time:</b> Yes"
+            if h["hospital_id"] == best["hospital_id"] else ""
+        )
+
         popup_html = f"""
-        <div style="width:260px;font-family:Arial,sans-serif">
+        <div style="width:280px;font-family:Arial,sans-serif">
           <h4>{safe(h['hospital_name'])}</h4>
           <b>Hospital ID:</b> {safe(h['hospital_id'])}<br>
           <b>Town:</b> {safe(h['town'])}<br>
           <b>Ownership:</b> {safe(h['ownership'])}<br>
           <b>Specialty:</b> {safe(h['category_specialty'])}<br>
-          <b>Distance:</b> {h['distance_km']:.2f} km<br>
+          <hr>
+          <b>Straight-line distance:</b> {h['distance_km']:.2f} km<br>
+          <b>Road distance:</b> {h['road_distance_km']:.2f} km<br>
+          <b>Estimated travel time:</b> {h['travel_minutes']:.1f} minutes
+          {selected_label}
+          <hr>
           <b>Phone:</b> {safe(h['phone'])}<br>
           <b>Emergency:</b> {safe(h['emergency_available'])}<br>
           <b>ICU:</b> {safe(h['icu_available'])}<br>
@@ -115,7 +224,7 @@ def main():
         folium.Marker(
             [h["_lat"], h["_lon"]],
             tooltip=f"Rank {index}: {h['hospital_name']}",
-            popup=folium.Popup(popup_html, max_width=320),
+            popup=folium.Popup(popup_html, max_width=340),
             icon=folium.DivIcon(
                 html=f"""
                 <div style="
@@ -141,14 +250,25 @@ def main():
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     hospital_map.save(str(OUTPUT))
 
-    print("\nNEAREST HOSPITAL MAP CREATED")
+    print("\nNEAREST HOSPITAL ROAD ROUTE MAP CREATED")
     print("Output:", OUTPUT.resolve())
     print("Patient location:", patient_lat, patient_lon)
-    print("Hospitals plotted:", len(nearest))
-    for i, h in enumerate(nearest, 1):
-        print(f"{i}. {h['hospital_name']} - {h['distance_km']:.2f} km")
+    print("\nNEAREST 5 HOSPITALS - ROAD COMPARISON")
 
-    print("\nNote: Distances are straight-line estimates, not road distances.")
+    for i, h in enumerate(nearest, 1):
+        recommended = "  <-- SHORTEST ROAD TIME" if h["hospital_id"] == best["hospital_id"] else ""
+        print(
+            f"{i}. {h['hospital_name']} ({h['hospital_id']})\n"
+            f"   Straight-line: {h['distance_km']:.2f} km | "
+            f"Road: {h['road_distance_km']:.2f} km | "
+            f"Time: {h['travel_minutes']:.1f} min"
+            f"{recommended}"
+        )
+
+    print("\nSelected route:", best["hospital_name"])
+    print("Route line displayed in blue on the map.")
+    print("\nNote: OSRM estimates use road-network data, not live traffic.")
+    print("This is not an ambulance-specific or guaranteed emergency ETA.")
 
 
 if __name__ == "__main__":

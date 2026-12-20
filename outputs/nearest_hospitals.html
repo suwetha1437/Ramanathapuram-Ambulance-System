@@ -16,7 +16,7 @@
             <meta name="viewport" content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
             <style>
-                #map_cb958431a4c992c310b19e7b41442874 {
+                #map_1b3617930794f520eb73aaacde5f0aac {
                     position: relative;
                     width: 100.0vw;
                     height: 100.0vh;
@@ -261,32 +261,32 @@
 <body>
 
 
-            <div class="folium-map" id="map_cb958431a4c992c310b19e7b41442874" ></div>
+            <div class="folium-map" id="map_1b3617930794f520eb73aaacde5f0aac" ></div>
 
 </body>
 <script>
 
 
-            var map_cb958431a4c992c310b19e7b41442874 = L.map(
-                "map_cb958431a4c992c310b19e7b41442874",
+            var map_1b3617930794f520eb73aaacde5f0aac = L.map(
+                "map_1b3617930794f520eb73aaacde5f0aac",
                 {
-                    center: [9.3633, 78.8564],
+                    center: [9.37, 78.86],
                     crs: L.CRS.EPSG3857,
                     ...{
-  "zoom": 13,
+  "zoom": 11,
   "zoomControl": true,
   "preferCanvas": false,
 }
 
                 }
             );
-            L.control.scale().addTo(map_cb958431a4c992c310b19e7b41442874);
+            L.control.scale().addTo(map_1b3617930794f520eb73aaacde5f0aac);
 
 
 
 
 
-            var tile_layer_6128a1f2ccaae5279fcb42a962bd1818 = L.tileLayer(
+            var tile_layer_0d36fec60d2fd0b1caae4310e23b69d2 = L.tileLayer(
                 "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
                 {
   "minZoom": 0,
@@ -303,17 +303,33 @@
             );
 
 
-            tile_layer_6128a1f2ccaae5279fcb42a962bd1818.addTo(map_cb958431a4c992c310b19e7b41442874);
+            tile_layer_0d36fec60d2fd0b1caae4310e23b69d2.addTo(map_1b3617930794f520eb73aaacde5f0aac);
 
 
-            var marker_41e633fc2b6a29bd643de9349f9b2705 = L.marker(
-                [9.3633, 78.8564],
+            var poly_line_3b22e1f8c4a5605050b1ec2170db461a = L.polyline(
+                [[9.370251, 78.860045], [9.370191, 78.86039], [9.36975, 78.860291], [9.369609, 78.860265], [9.369216, 78.860193], [9.369074, 78.86016], [9.368753, 78.860086], [9.36842, 78.860008], [9.368068, 78.859927], [9.366636, 78.859661], [9.366065, 78.859552], [9.366119, 78.857846], [9.365725, 78.857808], [9.364802, 78.857718], [9.363147, 78.857556], [9.363218, 78.85669], [9.363287, 78.856701]],
+                {"bubblingMouseEvents": true, "color": "#0066ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#0066ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 6}
+            ).addTo(map_1b3617930794f520eb73aaacde5f0aac);
+
+
+            poly_line_3b22e1f8c4a5605050b1ec2170db461a.bindTooltip(
+                `<div>
+                     Fastest estimated route: 1.12 km, 2.3 minutes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+            var marker_fa8bae3078a43955a6d3e27a786047e7 = L.marker(
+                [9.37, 78.86],
                 {
 }
-            ).addTo(map_cb958431a4c992c310b19e7b41442874);
+            ).addTo(map_1b3617930794f520eb73aaacde5f0aac);
 
 
-            var icon_53c34518328896066ecd7904a5c264d6 = L.AwesomeMarkers.icon(
+            var icon_731216303b54ea57c4c647c67fbe32e9 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "red",
   "iconColor": "white",
@@ -324,24 +340,24 @@
             );
 
 
-        var popup_32bc7266e55ff35ec369c8c2b06d1c21 = L.popup({
+        var popup_ce9974a7e0b8febc60aac0fbff662153 = L.popup({
   "maxWidth": "100%",
 });
 
 
 
-                var html_740c31ef7562506adcce53debb6c63db = $(`<div id="html_740c31ef7562506adcce53debb6c63db" style="width: 100.0%; height: 100.0%;">Patient Location</div>`)[0];
-                popup_32bc7266e55ff35ec369c8c2b06d1c21.setContent(html_740c31ef7562506adcce53debb6c63db);
+                var html_0c637706c78fdf930803a434d9235592 = $(`<div id="html_0c637706c78fdf930803a434d9235592" style="width: 100.0%; height: 100.0%;">Patient Location</div>`)[0];
+                popup_ce9974a7e0b8febc60aac0fbff662153.setContent(html_0c637706c78fdf930803a434d9235592);
 
 
 
-        marker_41e633fc2b6a29bd643de9349f9b2705.bindPopup(popup_32bc7266e55ff35ec369c8c2b06d1c21)
+        marker_fa8bae3078a43955a6d3e27a786047e7.bindPopup(popup_ce9974a7e0b8febc60aac0fbff662153)
         ;
 
 
 
 
-            marker_41e633fc2b6a29bd643de9349f9b2705.bindTooltip(
+            marker_fa8bae3078a43955a6d3e27a786047e7.bindTooltip(
                 `<div>
                      Patient Location
                  </div>`,
@@ -352,7 +368,7 @@
 
 
                 {
-                    const element = marker_41e633fc2b6a29bd643de9349f9b2705.getElement();
+                    const element = marker_fa8bae3078a43955a6d3e27a786047e7.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -360,40 +376,40 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_41e633fc2b6a29bd643de9349f9b2705.setIcon(icon_53c34518328896066ecd7904a5c264d6);
+                marker_fa8bae3078a43955a6d3e27a786047e7.setIcon(icon_731216303b54ea57c4c647c67fbe32e9);
 
 
-            var marker_b666fee0f11ce32c02f2d47beefa949f = L.marker(
+            var marker_d9323a62b7aa23ca786fd54ddc08084d = L.marker(
                 [9.363320826737992, 78.85647050411502],
                 {
 }
-            ).addTo(map_cb958431a4c992c310b19e7b41442874);
+            ).addTo(map_1b3617930794f520eb73aaacde5f0aac);
 
 
-            var div_icon_ce0cbf239c53235cd1bfb504142aa9c5 = L.divIcon({
+            var div_icon_88044e65460765d289114da161a0fd7c = L.divIcon({
   "html": "\n                \u003cdiv style=\"\n                    background:blue;\n                    color:white;\n                    border:2px solid white;\n                    border-radius:50%;\n                    width:28px;height:28px;\n                    text-align:center;\n                    line-height:24px;\n                    font-weight:bold;\n                    box-shadow:0 1px 4px #555;\"\u003e\n                    1\n                \u003c/div\u003e\n                ",
   "className": "empty",
 });
 
 
-        var popup_9b7deb7b39a7b319c492b5d01ca23be9 = L.popup({
-  "maxWidth": 320,
+        var popup_8d9d8b2656f440d5c1ab1342fd80e2fb = L.popup({
+  "maxWidth": 340,
 });
 
 
 
-                var html_2b17b821cd5ef2b934bf695bba41c19a = $(`<div id="html_2b17b821cd5ef2b934bf695bba41c19a" style="width: 100.0%; height: 100.0%;">         <div style="width:260px;font-family:Arial,sans-serif">           <h4>Government Ramanathapuram Medical College and Hospital</h4>           <b>Hospital ID:</b> H001<br>           <b>Town:</b> Ramanathapuram<br>           <b>Ownership:</b> Government<br>           <b>Specialty:</b> Multi-specialty / Emergency<br>           <b>Distance:</b> 0.01 km<br>           <b>Phone:</b> 094999 66145<br>           <b>Emergency:</b> Unknown<br>           <b>ICU:</b> Unknown<br>           <b>Beds:</b> Unknown         </div>         </div>`)[0];
-                popup_9b7deb7b39a7b319c492b5d01ca23be9.setContent(html_2b17b821cd5ef2b934bf695bba41c19a);
+                var html_f39f2a3fba7ffd93a518a499d5b6546f = $(`<div id="html_f39f2a3fba7ffd93a518a499d5b6546f" style="width: 100.0%; height: 100.0%;">         <div style="width:280px;font-family:Arial,sans-serif">           <h4>Government Ramanathapuram Medical College and Hospital</h4>           <b>Hospital ID:</b> H001<br>           <b>Town:</b> Ramanathapuram<br>           <b>Ownership:</b> Government<br>           <b>Specialty:</b> Multi-specialty / Emergency<br>           <hr>           <b>Straight-line distance:</b> 0.84 km<br>           <b>Road distance:</b> 1.12 km<br>           <b>Estimated travel time:</b> 2.3 minutes           <br><b>Recommended by shortest road time:</b> Yes           <hr>           <b>Phone:</b> 094999 66145<br>           <b>Emergency:</b> Unknown<br>           <b>ICU:</b> Unknown<br>           <b>Beds:</b> Unknown         </div>         </div>`)[0];
+                popup_8d9d8b2656f440d5c1ab1342fd80e2fb.setContent(html_f39f2a3fba7ffd93a518a499d5b6546f);
 
 
 
-        marker_b666fee0f11ce32c02f2d47beefa949f.bindPopup(popup_9b7deb7b39a7b319c492b5d01ca23be9)
+        marker_d9323a62b7aa23ca786fd54ddc08084d.bindPopup(popup_8d9d8b2656f440d5c1ab1342fd80e2fb)
         ;
 
 
 
 
-            marker_b666fee0f11ce32c02f2d47beefa949f.bindTooltip(
+            marker_d9323a62b7aa23ca786fd54ddc08084d.bindTooltip(
                 `<div>
                      Rank 1: Government Ramanathapuram Medical College and Hospital
                  </div>`,
@@ -404,7 +420,7 @@
 
 
                 {
-                    const element = marker_b666fee0f11ce32c02f2d47beefa949f.getElement();
+                    const element = marker_d9323a62b7aa23ca786fd54ddc08084d.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -412,40 +428,40 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_b666fee0f11ce32c02f2d47beefa949f.setIcon(div_icon_ce0cbf239c53235cd1bfb504142aa9c5);
+                marker_d9323a62b7aa23ca786fd54ddc08084d.setIcon(div_icon_88044e65460765d289114da161a0fd7c);
 
 
-            var marker_63653f339616372aaa15f68f3c7a0b89 = L.marker(
+            var marker_af250387bba306799e7b9a3a4b139390 = L.marker(
                 [9.361519004921721, 78.85356248650754],
                 {
 }
-            ).addTo(map_cb958431a4c992c310b19e7b41442874);
+            ).addTo(map_1b3617930794f520eb73aaacde5f0aac);
 
 
-            var div_icon_ff9a77634b84cff23d2f3dc4a15d369c = L.divIcon({
+            var div_icon_67ca422faa71580d8a5233c1f72c2f2c = L.divIcon({
   "html": "\n                \u003cdiv style=\"\n                    background:green;\n                    color:white;\n                    border:2px solid white;\n                    border-radius:50%;\n                    width:28px;height:28px;\n                    text-align:center;\n                    line-height:24px;\n                    font-weight:bold;\n                    box-shadow:0 1px 4px #555;\"\u003e\n                    2\n                \u003c/div\u003e\n                ",
   "className": "empty",
 });
 
 
-        var popup_738df49375736f01bcd641554d1d34a7 = L.popup({
-  "maxWidth": 320,
+        var popup_2ed767d79804d2e435a3d8f88e948bdc = L.popup({
+  "maxWidth": 340,
 });
 
 
 
-                var html_e8617effb64370569a188c6e90f7e4db = $(`<div id="html_e8617effb64370569a188c6e90f7e4db" style="width: 100.0%; height: 100.0%;">         <div style="width:260px;font-family:Arial,sans-serif">           <h4>Aasi Multi Speciality Hospital</h4>           <b>Hospital ID:</b> H016<br>           <b>Town:</b> Ramanathapuram<br>           <b>Ownership:</b> Private<br>           <b>Specialty:</b> General Medicine / Surgery / Gynaecology / Nephrology / Urology / Orthopaedics<br>           <b>Distance:</b> 0.37 km<br>           <b>Phone:</b> 04567-232301 / 7867086208<br>           <b>Emergency:</b> Unknown<br>           <b>ICU:</b> Unknown<br>           <b>Beds:</b> Unknown         </div>         </div>`)[0];
-                popup_738df49375736f01bcd641554d1d34a7.setContent(html_e8617effb64370569a188c6e90f7e4db);
+                var html_3b25f45ca7f4193382a34f2570e5ce5f = $(`<div id="html_3b25f45ca7f4193382a34f2570e5ce5f" style="width: 100.0%; height: 100.0%;">         <div style="width:280px;font-family:Arial,sans-serif">           <h4>Aasi Multi Speciality Hospital</h4>           <b>Hospital ID:</b> H016<br>           <b>Town:</b> Ramanathapuram<br>           <b>Ownership:</b> Private<br>           <b>Specialty:</b> General Medicine / Surgery / Gynaecology / Nephrology / Urology / Orthopaedics<br>           <hr>           <b>Straight-line distance:</b> 1.18 km<br>           <b>Road distance:</b> 1.85 km<br>           <b>Estimated travel time:</b> 2.9 minutes                      <hr>           <b>Phone:</b> 04567-232301 / 7867086208<br>           <b>Emergency:</b> Unknown<br>           <b>ICU:</b> Unknown<br>           <b>Beds:</b> Unknown         </div>         </div>`)[0];
+                popup_2ed767d79804d2e435a3d8f88e948bdc.setContent(html_3b25f45ca7f4193382a34f2570e5ce5f);
 
 
 
-        marker_63653f339616372aaa15f68f3c7a0b89.bindPopup(popup_738df49375736f01bcd641554d1d34a7)
+        marker_af250387bba306799e7b9a3a4b139390.bindPopup(popup_2ed767d79804d2e435a3d8f88e948bdc)
         ;
 
 
 
 
-            marker_63653f339616372aaa15f68f3c7a0b89.bindTooltip(
+            marker_af250387bba306799e7b9a3a4b139390.bindTooltip(
                 `<div>
                      Rank 2: Aasi Multi Speciality Hospital
                  </div>`,
@@ -456,7 +472,7 @@
 
 
                 {
-                    const element = marker_63653f339616372aaa15f68f3c7a0b89.getElement();
+                    const element = marker_af250387bba306799e7b9a3a4b139390.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -464,40 +480,40 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_63653f339616372aaa15f68f3c7a0b89.setIcon(div_icon_ff9a77634b84cff23d2f3dc4a15d369c);
+                marker_af250387bba306799e7b9a3a4b139390.setIcon(div_icon_67ca422faa71580d8a5233c1f72c2f2c);
 
 
-            var marker_37840258ac8f0e5fd92b4d9a8c1f41a6 = L.marker(
+            var marker_6262803c944be5c0925f76124f6d0621 = L.marker(
                 [9.363116061611729, 78.84756186931322],
                 {
 }
-            ).addTo(map_cb958431a4c992c310b19e7b41442874);
+            ).addTo(map_1b3617930794f520eb73aaacde5f0aac);
 
 
-            var div_icon_ae1b9c5bc3628dcfee0c23b417c61b94 = L.divIcon({
+            var div_icon_114101b8665bf228b064ba7e80aafb17 = L.divIcon({
   "html": "\n                \u003cdiv style=\"\n                    background:purple;\n                    color:white;\n                    border:2px solid white;\n                    border-radius:50%;\n                    width:28px;height:28px;\n                    text-align:center;\n                    line-height:24px;\n                    font-weight:bold;\n                    box-shadow:0 1px 4px #555;\"\u003e\n                    3\n                \u003c/div\u003e\n                ",
   "className": "empty",
 });
 
 
-        var popup_627fb2ed1f8d0732982a95c10d9d7892 = L.popup({
-  "maxWidth": 320,
+        var popup_72c87f603ff5d0dd453e1afce28cf331 = L.popup({
+  "maxWidth": 340,
 });
 
 
 
-                var html_0f7cec9486ce2a0ceaa8cffb251170d9 = $(`<div id="html_0f7cec9486ce2a0ceaa8cffb251170d9" style="width: 100.0%; height: 100.0%;">         <div style="width:260px;font-family:Arial,sans-serif">           <h4>Sathya Hospital Ramanathapuram</h4>           <b>Hospital ID:</b> H029<br>           <b>Town:</b> Ramanathapuram<br>           <b>Ownership:</b> Private<br>           <b>Specialty:</b> Multi-specialty / Advanced Laparoscopy<br>           <b>Distance:</b> 0.97 km<br>           <b>Phone:</b> 99445 88208<br>           <b>Emergency:</b> Unknown<br>           <b>ICU:</b> Unknown<br>           <b>Beds:</b> Unknown         </div>         </div>`)[0];
-                popup_627fb2ed1f8d0732982a95c10d9d7892.setContent(html_0f7cec9486ce2a0ceaa8cffb251170d9);
+                var html_8e4361583759fdd6bfc56dbd844a7e6f = $(`<div id="html_8e4361583759fdd6bfc56dbd844a7e6f" style="width: 100.0%; height: 100.0%;">         <div style="width:280px;font-family:Arial,sans-serif">           <h4>Sathya Hospital Ramanathapuram</h4>           <b>Hospital ID:</b> H029<br>           <b>Town:</b> Ramanathapuram<br>           <b>Ownership:</b> Private<br>           <b>Specialty:</b> Multi-specialty / Advanced Laparoscopy<br>           <hr>           <b>Straight-line distance:</b> 1.56 km<br>           <b>Road distance:</b> 2.40 km<br>           <b>Estimated travel time:</b> 3.6 minutes                      <hr>           <b>Phone:</b> 99445 88208<br>           <b>Emergency:</b> Unknown<br>           <b>ICU:</b> Unknown<br>           <b>Beds:</b> Unknown         </div>         </div>`)[0];
+                popup_72c87f603ff5d0dd453e1afce28cf331.setContent(html_8e4361583759fdd6bfc56dbd844a7e6f);
 
 
 
-        marker_37840258ac8f0e5fd92b4d9a8c1f41a6.bindPopup(popup_627fb2ed1f8d0732982a95c10d9d7892)
+        marker_6262803c944be5c0925f76124f6d0621.bindPopup(popup_72c87f603ff5d0dd453e1afce28cf331)
         ;
 
 
 
 
-            marker_37840258ac8f0e5fd92b4d9a8c1f41a6.bindTooltip(
+            marker_6262803c944be5c0925f76124f6d0621.bindTooltip(
                 `<div>
                      Rank 3: Sathya Hospital Ramanathapuram
                  </div>`,
@@ -508,7 +524,7 @@
 
 
                 {
-                    const element = marker_37840258ac8f0e5fd92b4d9a8c1f41a6.getElement();
+                    const element = marker_6262803c944be5c0925f76124f6d0621.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -516,42 +532,42 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_37840258ac8f0e5fd92b4d9a8c1f41a6.setIcon(div_icon_ae1b9c5bc3628dcfee0c23b417c61b94);
+                marker_6262803c944be5c0925f76124f6d0621.setIcon(div_icon_114101b8665bf228b064ba7e80aafb17);
 
 
-            var marker_4dfdd1809cc5d27c40c0f665531698da = L.marker(
-                [9.364285384882765, 78.83877223854215],
+            var marker_ecfb7d715e6cc6a7221c4c6116cedcde = L.marker(
+                [9.371794583984554, 78.83880237116414],
                 {
 }
-            ).addTo(map_cb958431a4c992c310b19e7b41442874);
+            ).addTo(map_1b3617930794f520eb73aaacde5f0aac);
 
 
-            var div_icon_19ee1a9d58c94bfd5e052f7da2bcee70 = L.divIcon({
+            var div_icon_3b7ccbb62f1d54e37260a21377f6a732 = L.divIcon({
   "html": "\n                \u003cdiv style=\"\n                    background:orange;\n                    color:white;\n                    border:2px solid white;\n                    border-radius:50%;\n                    width:28px;height:28px;\n                    text-align:center;\n                    line-height:24px;\n                    font-weight:bold;\n                    box-shadow:0 1px 4px #555;\"\u003e\n                    4\n                \u003c/div\u003e\n                ",
   "className": "empty",
 });
 
 
-        var popup_5b266c7b75fcce628b472cdab8196921 = L.popup({
-  "maxWidth": 320,
+        var popup_feafd5460e08a9f45eb177b262a5902f = L.popup({
+  "maxWidth": 340,
 });
 
 
 
-                var html_ea496b2aa08a5feb626caafdb55d9642 = $(`<div id="html_ea496b2aa08a5feb626caafdb55d9642" style="width: 100.0%; height: 100.0%;">         <div style="width:260px;font-family:Arial,sans-serif">           <h4>Rasi Hospital &amp; Orthopedic Speciality Center</h4>           <b>Hospital ID:</b> H026<br>           <b>Town:</b> Ramanathapuram<br>           <b>Ownership:</b> Private<br>           <b>Specialty:</b> Orthopaedics / Surgery / General<br>           <b>Distance:</b> 1.94 km<br>           <b>Phone:</b> 98424 02549<br>           <b>Emergency:</b> Unknown<br>           <b>ICU:</b> Unknown<br>           <b>Beds:</b> Unknown         </div>         </div>`)[0];
-                popup_5b266c7b75fcce628b472cdab8196921.setContent(html_ea496b2aa08a5feb626caafdb55d9642);
+                var html_9cdde8cf488a21c1fca06a8014b81628 = $(`<div id="html_9cdde8cf488a21c1fca06a8014b81628" style="width: 100.0%; height: 100.0%;">         <div style="width:280px;font-family:Arial,sans-serif">           <h4>Arogya Hospital</h4>           <b>Hospital ID:</b> H017<br>           <b>Town:</b> Ramanathapuram<br>           <b>Ownership:</b> Private<br>           <b>Specialty:</b> Multi-specialty / Surgery / Orthopaedics / Nephrology / Neurology / ENT<br>           <hr>           <b>Straight-line distance:</b> 2.33 km<br>           <b>Road distance:</b> 3.26 km<br>           <b>Estimated travel time:</b> 4.3 minutes                      <hr>           <b>Phone:</b> 04567-222888<br>           <b>Emergency:</b> Unknown<br>           <b>ICU:</b> Unknown<br>           <b>Beds:</b> Unknown         </div>         </div>`)[0];
+                popup_feafd5460e08a9f45eb177b262a5902f.setContent(html_9cdde8cf488a21c1fca06a8014b81628);
 
 
 
-        marker_4dfdd1809cc5d27c40c0f665531698da.bindPopup(popup_5b266c7b75fcce628b472cdab8196921)
+        marker_ecfb7d715e6cc6a7221c4c6116cedcde.bindPopup(popup_feafd5460e08a9f45eb177b262a5902f)
         ;
 
 
 
 
-            marker_4dfdd1809cc5d27c40c0f665531698da.bindTooltip(
+            marker_ecfb7d715e6cc6a7221c4c6116cedcde.bindTooltip(
                 `<div>
-                     Rank 4: Rasi Hospital & Orthopedic Speciality Center
+                     Rank 4: Arogya Hospital
                  </div>`,
                 {
   "sticky": true,
@@ -560,7 +576,7 @@
 
 
                 {
-                    const element = marker_4dfdd1809cc5d27c40c0f665531698da.getElement();
+                    const element = marker_ecfb7d715e6cc6a7221c4c6116cedcde.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -568,42 +584,42 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_4dfdd1809cc5d27c40c0f665531698da.setIcon(div_icon_19ee1a9d58c94bfd5e052f7da2bcee70);
+                marker_ecfb7d715e6cc6a7221c4c6116cedcde.setIcon(div_icon_3b7ccbb62f1d54e37260a21377f6a732);
 
 
-            var marker_53c08b00fa7dfafe5cbc1a758cfb6e92 = L.marker(
-                [9.371794583984554, 78.83880237116414],
+            var marker_9ced55a44071809e96f940d04bb2d96e = L.marker(
+                [9.364285384882765, 78.83877223854215],
                 {
 }
-            ).addTo(map_cb958431a4c992c310b19e7b41442874);
+            ).addTo(map_1b3617930794f520eb73aaacde5f0aac);
 
 
-            var div_icon_36d63c49aed6487e01979e57aeb57636 = L.divIcon({
+            var div_icon_f88089ac65230f9320077ed54b6cf6d4 = L.divIcon({
   "html": "\n                \u003cdiv style=\"\n                    background:darkred;\n                    color:white;\n                    border:2px solid white;\n                    border-radius:50%;\n                    width:28px;height:28px;\n                    text-align:center;\n                    line-height:24px;\n                    font-weight:bold;\n                    box-shadow:0 1px 4px #555;\"\u003e\n                    5\n                \u003c/div\u003e\n                ",
   "className": "empty",
 });
 
 
-        var popup_df2682e4522c5b68cb84196da0972cd6 = L.popup({
-  "maxWidth": 320,
+        var popup_5320cd08b69946d3a3e1b807a2305e15 = L.popup({
+  "maxWidth": 340,
 });
 
 
 
-                var html_a92ea9c9f8373d6d2ad70b69d3ba8380 = $(`<div id="html_a92ea9c9f8373d6d2ad70b69d3ba8380" style="width: 100.0%; height: 100.0%;">         <div style="width:260px;font-family:Arial,sans-serif">           <h4>Arogya Hospital</h4>           <b>Hospital ID:</b> H017<br>           <b>Town:</b> Ramanathapuram<br>           <b>Ownership:</b> Private<br>           <b>Specialty:</b> Multi-specialty / Surgery / Orthopaedics / Nephrology / Neurology / ENT<br>           <b>Distance:</b> 2.15 km<br>           <b>Phone:</b> 04567-222888<br>           <b>Emergency:</b> Unknown<br>           <b>ICU:</b> Unknown<br>           <b>Beds:</b> Unknown         </div>         </div>`)[0];
-                popup_df2682e4522c5b68cb84196da0972cd6.setContent(html_a92ea9c9f8373d6d2ad70b69d3ba8380);
+                var html_05b77e2c0a8a2bfeb7a92aaeccea3357 = $(`<div id="html_05b77e2c0a8a2bfeb7a92aaeccea3357" style="width: 100.0%; height: 100.0%;">         <div style="width:280px;font-family:Arial,sans-serif">           <h4>Rasi Hospital &amp; Orthopedic Speciality Center</h4>           <b>Hospital ID:</b> H026<br>           <b>Town:</b> Ramanathapuram<br>           <b>Ownership:</b> Private<br>           <b>Specialty:</b> Orthopaedics / Surgery / General<br>           <hr>           <b>Straight-line distance:</b> 2.41 km<br>           <b>Road distance:</b> 3.50 km<br>           <b>Estimated travel time:</b> 4.8 minutes                      <hr>           <b>Phone:</b> 98424 02549<br>           <b>Emergency:</b> Unknown<br>           <b>ICU:</b> Unknown<br>           <b>Beds:</b> Unknown         </div>         </div>`)[0];
+                popup_5320cd08b69946d3a3e1b807a2305e15.setContent(html_05b77e2c0a8a2bfeb7a92aaeccea3357);
 
 
 
-        marker_53c08b00fa7dfafe5cbc1a758cfb6e92.bindPopup(popup_df2682e4522c5b68cb84196da0972cd6)
+        marker_9ced55a44071809e96f940d04bb2d96e.bindPopup(popup_5320cd08b69946d3a3e1b807a2305e15)
         ;
 
 
 
 
-            marker_53c08b00fa7dfafe5cbc1a758cfb6e92.bindTooltip(
+            marker_9ced55a44071809e96f940d04bb2d96e.bindTooltip(
                 `<div>
-                     Rank 5: Arogya Hospital
+                     Rank 5: Rasi Hospital & Orthopedic Speciality Center
                  </div>`,
                 {
   "sticky": true,
@@ -612,7 +628,7 @@
 
 
                 {
-                    const element = marker_53c08b00fa7dfafe5cbc1a758cfb6e92.getElement();
+                    const element = marker_9ced55a44071809e96f940d04bb2d96e.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -620,11 +636,11 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_53c08b00fa7dfafe5cbc1a758cfb6e92.setIcon(div_icon_36d63c49aed6487e01979e57aeb57636);
+                marker_9ced55a44071809e96f940d04bb2d96e.setIcon(div_icon_f88089ac65230f9320077ed54b6cf6d4);
 
 
-            map_cb958431a4c992c310b19e7b41442874.fitBounds(
-                [[9.3633, 78.8564], [9.363320826737992, 78.85647050411502], [9.361519004921721, 78.85356248650754], [9.363116061611729, 78.84756186931322], [9.364285384882765, 78.83877223854215], [9.371794583984554, 78.83880237116414]],
+            map_1b3617930794f520eb73aaacde5f0aac.fitBounds(
+                [[9.37, 78.86], [9.363320826737992, 78.85647050411502], [9.361519004921721, 78.85356248650754], [9.363116061611729, 78.84756186931322], [9.371794583984554, 78.83880237116414], [9.364285384882765, 78.83877223854215]],
                 {"padding": [30, 30]}
             );
 
