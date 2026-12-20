@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_cb958431a4c992c310b19e7b41442874 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+
+
+
+
+</head>
+<body>
+
+
+            <div class="folium-map" id="map_cb958431a4c992c310b19e7b41442874" ></div>
+
+</body>
+<script>
+
+
+            var map_cb958431a4c992c310b19e7b41442874 = L.map(
+                "map_cb958431a4c992c310b19e7b41442874",
+                {
+                    center: [9.3633, 78.8564],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_cb958431a4c992c310b19e7b41442874);
+
+
+
+
+
+            var tile_layer_6128a1f2ccaae5279fcb42a962bd1818 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 17,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+
+
+            tile_layer_6128a1f2ccaae5279fcb42a962bd1818.addTo(map_cb958431a4c992c310b19e7b41442874);
+
+
+            var marker_41e633fc2b6a29bd643de9349f9b2705 = L.marker(
+                [9.3633, 78.8564],
+                {
+}
+            ).addTo(map_cb958431a4c992c310b19e7b41442874);
+
+
+            var icon_53c34518328896066ecd7904a5c264d6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+
+
+        var popup_32bc7266e55ff35ec369c8c2b06d1c21 = L.popup({
+  "maxWidth": "100%",
+});
+
+
+
+                var html_740c31ef7562506adcce53debb6c63db = $(`<div id="html_740c31ef7562506adcce53debb6c63db" style="width: 100.0%; height: 100.0%;">Patient Location</div>`)[0];
+                popup_32bc7266e55ff35ec369c8c2b06d1c21.setContent(html_740c31ef7562506adcce53debb6c63db);
+
+
+
+        marker_41e633fc2b6a29bd643de9349f9b2705.bindPopup(popup_32bc7266e55ff35ec369c8c2b06d1c21)
+        ;
+
+
+
+
+            marker_41e633fc2b6a29bd643de9349f9b2705.bindTooltip(
+                `<div>
+                     Patient Location
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+                {
+                    const element = marker_41e633fc2b6a29bd643de9349f9b2705.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_41e633fc2b6a29bd643de9349f9b2705.setIcon(icon_53c34518328896066ecd7904a5c264d6);
+
+
+            var marker_b666fee0f11ce32c02f2d47beefa949f = L.marker(
+                [9.363320826737992, 78.85647050411502],
+                {
+}
+            ).addTo(map_cb958431a4c992c310b19e7b41442874);
+
+
+            var div_icon_ce0cbf239c53235cd1bfb504142aa9c5 = L.divIcon({
+  "html": "\n                \u003cdiv style=\"\n                    background:blue;\n                    color:white;\n                    border:2px solid white;\n                    border-radius:50%;\n                    width:28px;height:28px;\n                    text-align:center;\n                    line-height:24px;\n                    font-weight:bold;\n                    box-shadow:0 1px 4px #555;\"\u003e\n                    1\n                \u003c/div\u003e\n                ",
+  "className": "empty",
+});
+
+
+        var popup_9b7deb7b39a7b319c492b5d01ca23be9 = L.popup({
+  "maxWidth": 320,
+});
+
+
+
+                var html_2b17b821cd5ef2b934bf695bba41c19a = $(`<div id="html_2b17b821cd5ef2b934bf695bba41c19a" style="width: 100.0%; height: 100.0%;">         <div style="width:260px;font-family:Arial,sans-serif">           <h4>Government Ramanathapuram Medical College and Hospital</h4>           <b>Hospital ID:</b> H001<br>           <b>Town:</b> Ramanathapuram<br>           <b>Ownership:</b> Government<br>           <b>Specialty:</b> Multi-specialty / Emergency<br>           <b>Distance:</b> 0.01 km<br>           <b>Phone:</b> 094999 66145<br>           <b>Emergency:</b> Unknown<br>           <b>ICU:</b> Unknown<br>           <b>Beds:</b> Unknown         </div>         </div>`)[0];
+                popup_9b7deb7b39a7b319c492b5d01ca23be9.setContent(html_2b17b821cd5ef2b934bf695bba41c19a);
+
+
+
+        marker_b666fee0f11ce32c02f2d47beefa949f.bindPopup(popup_9b7deb7b39a7b319c492b5d01ca23be9)
+        ;
+
+
+
+
+            marker_b666fee0f11ce32c02f2d47beefa949f.bindTooltip(
+                `<div>
+                     Rank 1: Government Ramanathapuram Medical College and Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+                {
+                    const element = marker_b666fee0f11ce32c02f2d47beefa949f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_b666fee0f11ce32c02f2d47beefa949f.setIcon(div_icon_ce0cbf239c53235cd1bfb504142aa9c5);
+
+
+            var marker_63653f339616372aaa15f68f3c7a0b89 = L.marker(
+                [9.361519004921721, 78.85356248650754],
+                {
+}
+            ).addTo(map_cb958431a4c992c310b19e7b41442874);
+
+
+            var div_icon_ff9a77634b84cff23d2f3dc4a15d369c = L.divIcon({
+  "html": "\n                \u003cdiv style=\"\n                    background:green;\n                    color:white;\n                    border:2px solid white;\n                    border-radius:50%;\n                    width:28px;height:28px;\n                    text-align:center;\n                    line-height:24px;\n                    font-weight:bold;\n                    box-shadow:0 1px 4px #555;\"\u003e\n                    2\n                \u003c/div\u003e\n                ",
+  "className": "empty",
+});
+
+
+        var popup_738df49375736f01bcd641554d1d34a7 = L.popup({
+  "maxWidth": 320,
+});
+
+
+
+                var html_e8617effb64370569a188c6e90f7e4db = $(`<div id="html_e8617effb64370569a188c6e90f7e4db" style="width: 100.0%; height: 100.0%;">         <div style="width:260px;font-family:Arial,sans-serif">           <h4>Aasi Multi Speciality Hospital</h4>           <b>Hospital ID:</b> H016<br>           <b>Town:</b> Ramanathapuram<br>           <b>Ownership:</b> Private<br>           <b>Specialty:</b> General Medicine / Surgery / Gynaecology / Nephrology / Urology / Orthopaedics<br>           <b>Distance:</b> 0.37 km<br>           <b>Phone:</b> 04567-232301 / 7867086208<br>           <b>Emergency:</b> Unknown<br>           <b>ICU:</b> Unknown<br>           <b>Beds:</b> Unknown         </div>         </div>`)[0];
+                popup_738df49375736f01bcd641554d1d34a7.setContent(html_e8617effb64370569a188c6e90f7e4db);
+
+
+
+        marker_63653f339616372aaa15f68f3c7a0b89.bindPopup(popup_738df49375736f01bcd641554d1d34a7)
+        ;
+
+
+
+
+            marker_63653f339616372aaa15f68f3c7a0b89.bindTooltip(
+                `<div>
+                     Rank 2: Aasi Multi Speciality Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+                {
+                    const element = marker_63653f339616372aaa15f68f3c7a0b89.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_63653f339616372aaa15f68f3c7a0b89.setIcon(div_icon_ff9a77634b84cff23d2f3dc4a15d369c);
+
+
+            var marker_37840258ac8f0e5fd92b4d9a8c1f41a6 = L.marker(
+                [9.363116061611729, 78.84756186931322],
+                {
+}
+            ).addTo(map_cb958431a4c992c310b19e7b41442874);
+
+
+            var div_icon_ae1b9c5bc3628dcfee0c23b417c61b94 = L.divIcon({
+  "html": "\n                \u003cdiv style=\"\n                    background:purple;\n                    color:white;\n                    border:2px solid white;\n                    border-radius:50%;\n                    width:28px;height:28px;\n                    text-align:center;\n                    line-height:24px;\n                    font-weight:bold;\n                    box-shadow:0 1px 4px #555;\"\u003e\n                    3\n                \u003c/div\u003e\n                ",
+  "className": "empty",
+});
+
+
+        var popup_627fb2ed1f8d0732982a95c10d9d7892 = L.popup({
+  "maxWidth": 320,
+});
+
+
+
+                var html_0f7cec9486ce2a0ceaa8cffb251170d9 = $(`<div id="html_0f7cec9486ce2a0ceaa8cffb251170d9" style="width: 100.0%; height: 100.0%;">         <div style="width:260px;font-family:Arial,sans-serif">           <h4>Sathya Hospital Ramanathapuram</h4>           <b>Hospital ID:</b> H029<br>           <b>Town:</b> Ramanathapuram<br>           <b>Ownership:</b> Private<br>           <b>Specialty:</b> Multi-specialty / Advanced Laparoscopy<br>           <b>Distance:</b> 0.97 km<br>           <b>Phone:</b> 99445 88208<br>           <b>Emergency:</b> Unknown<br>           <b>ICU:</b> Unknown<br>           <b>Beds:</b> Unknown         </div>         </div>`)[0];
+                popup_627fb2ed1f8d0732982a95c10d9d7892.setContent(html_0f7cec9486ce2a0ceaa8cffb251170d9);
+
+
+
+        marker_37840258ac8f0e5fd92b4d9a8c1f41a6.bindPopup(popup_627fb2ed1f8d0732982a95c10d9d7892)
+        ;
+
+
+
+
+            marker_37840258ac8f0e5fd92b4d9a8c1f41a6.bindTooltip(
+                `<div>
+                     Rank 3: Sathya Hospital Ramanathapuram
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+                {
+                    const element = marker_37840258ac8f0e5fd92b4d9a8c1f41a6.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_37840258ac8f0e5fd92b4d9a8c1f41a6.setIcon(div_icon_ae1b9c5bc3628dcfee0c23b417c61b94);
+
+
+            var marker_4dfdd1809cc5d27c40c0f665531698da = L.marker(
+                [9.364285384882765, 78.83877223854215],
+                {
+}
+            ).addTo(map_cb958431a4c992c310b19e7b41442874);
+
+
+            var div_icon_19ee1a9d58c94bfd5e052f7da2bcee70 = L.divIcon({
+  "html": "\n                \u003cdiv style=\"\n                    background:orange;\n                    color:white;\n                    border:2px solid white;\n                    border-radius:50%;\n                    width:28px;height:28px;\n                    text-align:center;\n                    line-height:24px;\n                    font-weight:bold;\n                    box-shadow:0 1px 4px #555;\"\u003e\n                    4\n                \u003c/div\u003e\n                ",
+  "className": "empty",
+});
+
+
+        var popup_5b266c7b75fcce628b472cdab8196921 = L.popup({
+  "maxWidth": 320,
+});
+
+
+
+                var html_ea496b2aa08a5feb626caafdb55d9642 = $(`<div id="html_ea496b2aa08a5feb626caafdb55d9642" style="width: 100.0%; height: 100.0%;">         <div style="width:260px;font-family:Arial,sans-serif">           <h4>Rasi Hospital &amp; Orthopedic Speciality Center</h4>           <b>Hospital ID:</b> H026<br>           <b>Town:</b> Ramanathapuram<br>           <b>Ownership:</b> Private<br>           <b>Specialty:</b> Orthopaedics / Surgery / General<br>           <b>Distance:</b> 1.94 km<br>           <b>Phone:</b> 98424 02549<br>           <b>Emergency:</b> Unknown<br>           <b>ICU:</b> Unknown<br>           <b>Beds:</b> Unknown         </div>         </div>`)[0];
+                popup_5b266c7b75fcce628b472cdab8196921.setContent(html_ea496b2aa08a5feb626caafdb55d9642);
+
+
+
+        marker_4dfdd1809cc5d27c40c0f665531698da.bindPopup(popup_5b266c7b75fcce628b472cdab8196921)
+        ;
+
+
+
+
+            marker_4dfdd1809cc5d27c40c0f665531698da.bindTooltip(
+                `<div>
+                     Rank 4: Rasi Hospital & Orthopedic Speciality Center
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+                {
+                    const element = marker_4dfdd1809cc5d27c40c0f665531698da.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4dfdd1809cc5d27c40c0f665531698da.setIcon(div_icon_19ee1a9d58c94bfd5e052f7da2bcee70);
+
+
+            var marker_53c08b00fa7dfafe5cbc1a758cfb6e92 = L.marker(
+                [9.371794583984554, 78.83880237116414],
+                {
+}
+            ).addTo(map_cb958431a4c992c310b19e7b41442874);
+
+
+            var div_icon_36d63c49aed6487e01979e57aeb57636 = L.divIcon({
+  "html": "\n                \u003cdiv style=\"\n                    background:darkred;\n                    color:white;\n                    border:2px solid white;\n                    border-radius:50%;\n                    width:28px;height:28px;\n                    text-align:center;\n                    line-height:24px;\n                    font-weight:bold;\n                    box-shadow:0 1px 4px #555;\"\u003e\n                    5\n                \u003c/div\u003e\n                ",
+  "className": "empty",
+});
+
+
+        var popup_df2682e4522c5b68cb84196da0972cd6 = L.popup({
+  "maxWidth": 320,
+});
+
+
+
+                var html_a92ea9c9f8373d6d2ad70b69d3ba8380 = $(`<div id="html_a92ea9c9f8373d6d2ad70b69d3ba8380" style="width: 100.0%; height: 100.0%;">         <div style="width:260px;font-family:Arial,sans-serif">           <h4>Arogya Hospital</h4>           <b>Hospital ID:</b> H017<br>           <b>Town:</b> Ramanathapuram<br>           <b>Ownership:</b> Private<br>           <b>Specialty:</b> Multi-specialty / Surgery / Orthopaedics / Nephrology / Neurology / ENT<br>           <b>Distance:</b> 2.15 km<br>           <b>Phone:</b> 04567-222888<br>           <b>Emergency:</b> Unknown<br>           <b>ICU:</b> Unknown<br>           <b>Beds:</b> Unknown         </div>         </div>`)[0];
+                popup_df2682e4522c5b68cb84196da0972cd6.setContent(html_a92ea9c9f8373d6d2ad70b69d3ba8380);
+
+
+
+        marker_53c08b00fa7dfafe5cbc1a758cfb6e92.bindPopup(popup_df2682e4522c5b68cb84196da0972cd6)
+        ;
+
+
+
+
+            marker_53c08b00fa7dfafe5cbc1a758cfb6e92.bindTooltip(
+                `<div>
+                     Rank 5: Arogya Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+
+
+                {
+                    const element = marker_53c08b00fa7dfafe5cbc1a758cfb6e92.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_53c08b00fa7dfafe5cbc1a758cfb6e92.setIcon(div_icon_36d63c49aed6487e01979e57aeb57636);
+
+
+            map_cb958431a4c992c310b19e7b41442874.fitBounds(
+                [[9.3633, 78.8564], [9.363320826737992, 78.85647050411502], [9.361519004921721, 78.85356248650754], [9.363116061611729, 78.84756186931322], [9.364285384882765, 78.83877223854215], [9.371794583984554, 78.83880237116414]],
+                {"padding": [30, 30]}
+            );
+
+</script>
+</html>
