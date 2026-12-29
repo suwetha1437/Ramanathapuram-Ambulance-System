@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live GPS Patient Location | Ramanathapuram Ambulance System</title>
+
+<link rel="stylesheet"
+ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f6fa;
+    color: #1f2937;
+}
+header {
+    background: #12345a;
+    color: white;
+    padding: 20px;
+}
+header h2 { margin: 0 0 7px; }
+header p { margin: 0; color: #dbeafe; }
+.container { max-width: 1100px; margin: auto; padding: 18px; }
+.panel {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px #00000012;
+}
+button {
+    border: 0;
+    padding: 12px 17px;
+    border-radius: 6px;
+    background: #087443;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 5px 5px 5px 0;
+}
+button.secondary { background: #245a91; }
+button:disabled { opacity: .6; cursor: wait; }
+input {
+    padding: 10px;
+    width: 180px;
+    max-width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    margin: 5px;
+}
+#status {
+    padding: 12px;
+    background: #eff6ff;
+    border-radius: 6px;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+#map { height: 480px; border-radius: 9px; }
+.hospital {
+    border: 1px solid #dbe3ed;
+    border-radius: 8px;
+    padding: 14px;
+    margin: 10px 0;
+    background: #fff;
+}
+.hospital.best { border: 2px solid #087443; background: #f0fdf4; }
+.hospital h3 { margin: 0 0 8px; }
+.small { color: #64748b; font-size: 13px; line-height: 1.6; }
+.warning { color: #92400e; background: #fffbeb; padding: 12px; border-radius: 6px; }
+.coverage-ok { color: #166534; background: #f0fdf4; padding: 10px; border-radius: 6px; margin-bottom: 10px; }
+</style>
+</head>
+
+<body>
+<header>
+  <h2>Ramanathapuram Ambulance System</h2>
+  <p>Live GPS Patient Location & Nearest Hospital Identification</p>
+</header>
+
+<main class="container">
+  <section class="panel">
+    <h3>1. Detect Patient Location</h3>
+    <p>Allow browser location permission to automatically detect the patient's GPS coordinates.</p>
+    <button id="gpsButton" onclick="detectLocation()">Detect My Location</button>
+
+    <h4>Manual Location (Fallback)</h4>
+    <input id="latitude" type="number" step="any" placeholder="Latitude">
+    <input id="longitude" type="number" step="any" placeholder="Longitude">
+    <button class="secondary" onclick="useManualLocation()">Use Manual Location</button>
+
+    <div id="status">Waiting for patient location.</div>
+  </section>
+
+  <section class="panel">
+    <h3>2. Patient and Hospital Route Map</h3>
+    <div id="map"></div>
+  </section>
+
+  <section class="panel">
+    <h3>3. Nearest Five Hospitals</h3>
+    <div id="coverageNotice"></div>
+  <div id="results">Patient location is required to calculate nearest hospitals.</div>
+  </section>
+
+  <p class="warning">
+    Important: Road distance and travel time are estimates from the OSRM road network.
+    They do not include live traffic or ambulance-specific conditions and are not
+    guaranteed emergency response times. For emergencies, contact local emergency services.
+  </p>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const hospitals = [{"id": "H001", "name": "Government Ramanathapuram Medical College and Hospital", "town": "Ramanathapuram", "ownership": "Government", "specialty": "Multi-specialty / Emergency", "phone": "094999 66145", "emergency": "", "icu": "", "beds": "", "lat": 9.363320826737992, "lon": 78.85647050411502}, {"id": "H002", "name": "Government District Headquarters Hospital, Paramakudi", "town": "Paramakudi", "ownership": "Government", "specialty": "General / District Hospital", "phone": "04567-220566", "emergency": "", "icu": "", "beds": "", "lat": 9.555301457274044, "lon": 78.57544667747455}, {"id": "H003", "name": "Government Hospital, Paramakudi", "town": "Paramakudi", "ownership": "Government", "specialty": "General / Sub-District Hospital", "phone": "04564-226566", "emergency": "Yes", "icu": "", "beds": "", "lat": 9.5552752, "lon": 78.5754542}, {"id": "H004", "name": "Government Hospital, Mudukulathur", "town": "Mudukulathur", "ownership": "Government", "specialty": "General / Sub-District Hospital", "phone": "", "emergency": "", "icu": "", "beds": "", "lat": 9.3486953, "lon": 78.5146435}, {"id": "H005", "name": "Government Hospital, Rameswaram", "town": "Rameswaram", "ownership": "Government", "specialty": "General / Sub-District Hospital", "phone": "04573-221233", "emergency": "Yes", "icu": "", "beds": "", "lat": 9.282768, "lon": 79.312173}, {"id": "H006", "name": "Government Hospital, Thiruvadanai", "town": "Thiruvadanai", "ownership": "Government", "specialty": "General / Sub-District Hospital", "phone": "04561-254286", "emergency": "", "icu": "", "beds": "", "lat": 9.7830202, "lon": 78.9193188}, {"id": "H007", "name": "Government Hospital, Kamuthi", "town": "Kamuthi", "ownership": "Government", "specialty": "General / Sub-District Hospital", "phone": "04576-223332", "emergency": "", "icu": "", "beds": "", "lat": 9.4153993, "lon": 78.3662161}, {"id": "H008", "name": "Government King Sethupathi Hospital, Kadaladi", "town": "Kadaladi", "ownership": "Government", "specialty": "General / Sub-District Hospital", "phone": "04576-265235", "emergency": "", "icu": "", "beds": "", "lat": 9.2167901, "lon": 78.4953706}, {"id": "H009", "name": "Government Hospital, Keelakarai", "town": "Keelakarai", "ownership": "Government", "specialty": "General / Sub-District Hospital", "phone": "", "emergency": "", "icu": "", "beds": "", "lat": 9.234683, "lon": 78.786096}, {"id": "H010", "name": "Mandapam Camp Government Hospital", "town": "Mandapam Camp", "ownership": "Government", "specialty": "General / Sub-District Hospital", "phone": "", "emergency": "", "icu": "", "beds": "", "lat": 9.2761714, "lon": 79.1355812}, {"id": "H011", "name": "Government Hospital, Panaikulam", "town": "Panaikulam", "ownership": "Government", "specialty": "General / Sub-District Hospital", "phone": "", "emergency": "", "icu": "", "beds": "", "lat": 9.3662843, "lon": 78.9499672}, {"id": "H012", "name": "Government Maternity & Child Welfare Hospital, Ramanathapuram", "town": "Ramanathapuram", "ownership": "Government", "specialty": "Maternity / Child Welfare", "phone": "", "emergency": "", "icu": "", "beds": "", "lat": 9.362363, "lon": 78.832763}, {"id": "H013", "name": "Pioneer Hospitals Pvt. Ltd.", "town": "Ramanathapuram", "ownership": "Private", "specialty": "Multi-specialty", "phone": "91503 46790", "emergency": "", "icu": "", "beds": "", "lat": 9.365141, "lon": 78.823794}, {"id": "H014", "name": "Syed Ammal Trust Hospital", "town": "Ramanathapuram", "ownership": "Private", "specialty": "Multi-specialty / Maternity / Critical Care", "phone": "94899 39962", "emergency": "", "icu": "", "beds": "", "lat": 9.369828, "lon": 78.832781}, {"id": "H015", "name": "A.R. Hospital", "town": "Ramanathapuram", "ownership": "Private", "specialty": "General Surgery / General Medicine / Gynaecology", "phone": "04567-222472", "emergency": "", "icu": "", "beds": "", "lat": 9.365243, "lon": 78.819732}, {"id": "H016", "name": "Aasi Multi Speciality Hospital", "town": "Ramanathapuram", "ownership": "Private", "specialty": "General Medicine / Surgery / Gynaecology / Nephrology / Urology / Orthopaedics", "phone": "04567-232301 / 7867086208", "emergency": "", "icu": "", "beds": "", "lat": 9.361519004921721, "lon": 78.85356248650754}, {"id": "H017", "name": "Arogya Hospital", "town": "Ramanathapuram", "ownership": "Private", "specialty": "Multi-specialty / Surgery / Orthopaedics / Nephrology / Neurology / ENT", "phone": "04567-222888", "emergency": "", "icu": "", "beds": "", "lat": 9.371794583984554, "lon": 78.83880237116414}, {"id": "H018", "name": "Eswar Eye and ENT Hospital", "town": "Ramanathapuram", "ownership": "Private", "specialty": "Ophthalmology / ENT", "phone": "04567-221170", "emergency": "", "icu": "", "beds": "", "lat": 9.363954289241832, "lon": 78.83335767301507}, {"id": "H019", "name": "Kanagamani Hospital", "town": "Ramanathapuram", "ownership": "Private", "specialty": "General Surgery / General Medicine / Gynaecology", "phone": "04567-221201", "emergency": "", "icu": "", "beds": "", "lat": 9.364652588773776, "lon": 78.83320123068678}, {"id": "H020", "name": "Shifan Hospital", "town": "Ramanathapuram", "ownership": "Private", "specialty": "General Surgery / General Medicine / Gynaecology", "phone": "04567-223052", "emergency": "", "icu": "", "beds": "", "lat": 9.36761013995628, "lon": 78.83614696474174}, {"id": "H021", "name": "Sri Annamalai Shivani Hospital", "town": "Ramanathapuram", "ownership": "Private", "specialty": "General Surgery / General Medicine / Gynaecology", "phone": "04567-223058 / 223059", "emergency": "", "icu": "", "beds": "", "lat": 9.369768299555428, "lon": 78.83626931534339}, {"id": "H022", "name": "Vasan Eye Care Hospital - Ramanathapuram", "town": "Ramanathapuram", "ownership": "Private", "specialty": "Ophthalmology / Eye Care", "phone": "1800 571 2222", "emergency": "", "icu": "", "beds": "", "lat": 9.367947815052215, "lon": 78.82968338465662}, {"id": "H023", "name": "Annai Eye Hospital", "town": "Ramanathapuram", "ownership": "Private", "specialty": "Ophthalmology", "phone": "73735 03959", "emergency": "", "icu": "", "beds": "", "lat": 9.363839447787486, "lon": 78.83271403122272}, {"id": "H024", "name": "Sai Eye Care", "town": "Ramanathapuram", "ownership": "Private", "specialty": "Ophthalmology / Eye Care", "phone": "99404 36627", "emergency": "", "icu": "", "beds": "", "lat": 9.361799062574569, "lon": 78.83391562883584}, {"id": "H025", "name": "Prasanna - Pandian Heart Speciality Clinic", "town": "Ramanathapuram", "ownership": "Private", "specialty": "Cardiology / Heart Specialist", "phone": "99436 39996", "emergency": "", "icu": "", "beds": "", "lat": 9.369258728536336, "lon": 78.83751411534337}, {"id": "H026", "name": "Rasi Hospital & Orthopedic Speciality Center", "town": "Ramanathapuram", "ownership": "Private", "specialty": "Orthopaedics / Surgery / General", "phone": "98424 02549", "emergency": "", "icu": "", "beds": "", "lat": 9.364285384882765, "lon": 78.83877223854215}, {"id": "H027", "name": "Siddharth Ortho Care Hospital", "town": "Ramanathapuram", "ownership": "Private", "specialty": "Orthopaedics / Trauma", "phone": "63824 85132", "emergency": "", "icu": "", "beds": "", "lat": 9.365769873847809, "lon": 78.82377417116415}, {"id": "H028", "name": "Gani Hospital", "town": "Ramanathapuram", "ownership": "Private", "specialty": "Multi-specialty / Maternity / Paediatrics", "phone": "94443 41253", "emergency": "", "icu": "", "beds": "", "lat": 9.36192450466234, "lon": 78.83239028650753}, {"id": "H029", "name": "Sathya Hospital Ramanathapuram", "town": "Ramanathapuram", "ownership": "Private", "specialty": "Multi-specialty / Advanced Laparoscopy", "phone": "99445 88208", "emergency": "", "icu": "", "beds": "", "lat": 9.363116061611729, "lon": 78.84756186931322}, {"id": "H030", "name": "ALFA Dental Clinic", "town": "Ramanathapuram", "ownership": "Private", "specialty": "Dental / Implants / Orthodontics", "phone": "95008 18490", "emergency": "", "icu": "", "beds": "", "lat": 9.367196958627384, "lon": 78.83373931349244}, {"id": "H031", "name": "MS Expert Dental Care Clinic", "town": "Ramanathapuram", "ownership": "Private", "specialty": "Dental / Implants / Orthodontics", "phone": "99527 66666", "emergency": "", "icu": "", "beds": "", "lat": 9.369763128154327, "lon": 78.83695327116415}, {"id": "H032", "name": "Yogasudha Dental Care", "town": "Ramanathapuram", "ownership": "Private", "specialty": "Dental / Implants / Invisalign / Root Canal", "phone": "78717 37474", "emergency": "", "icu": "", "beds": "", "lat": 9.370106199426543, "lon": 78.83424667116415}, {"id": "H033", "name": "Vasan Eye Care Hospital - Paramakudi", "town": "Paramakudi", "ownership": "Private", "specialty": "Ophthalmology / Eye Care", "phone": "1800 571 2222", "emergency": "", "icu": "", "beds": "", "lat": 9.540142559667824, "lon": 78.59152972689662}, {"id": "H034", "name": "Sankara Vision Centre Paramakudi", "town": "Paramakudi", "ownership": "Private", "specialty": "Primary Eye Care / Vision Centre", "phone": "04564-228330", "emergency": "", "icu": "", "beds": "", "lat": 9.543933665749414, "lon": 78.59162001534338}, {"id": "H035", "name": "Jeevan Hospital", "town": "Paramakudi", "ownership": "Private", "specialty": "Multi-specialty / Cardiology / Dialysis / Orthopaedics", "phone": "04564-222020", "emergency": "", "icu": "", "beds": "", "lat": 9.55106410234464, "lon": 78.5868837423283}, {"id": "H036", "name": "Dr. N.R. Krishnamoorthy Dental Hospital", "town": "Paramakudi", "ownership": "Private", "specialty": "Dental", "phone": "", "emergency": "", "icu": "", "beds": "", "lat": 9.549595323090076, "lon": 78.58895791625855}, {"id": "H037", "name": "Dr. Varadharajan Dental Hospital", "town": "Paramakudi", "ownership": "Private", "specialty": "Dental", "phone": "", "emergency": "", "icu": "", "beds": "", "lat": 9.547307442033699, "lon": 78.59980831459374}, {"id": "H038", "name": "Dr. Muralidharan Eye Hospital", "town": "Paramakudi", "ownership": "Private", "specialty": "Ophthalmology", "phone": "", "emergency": "", "icu": "", "beds": "", "lat": 9.550519743096661, "lon": 78.5858253576717}, {"id": "H039", "name": "Vizhinayam Eye Care Hospital", "town": "Paramakudi", "ownership": "Private", "specialty": "Ophthalmology", "phone": "", "emergency": "", "icu": "", "beds": "", "lat": 9.351980391417973, "lon": 78.87705207103431}, {"id": "H040", "name": "City Hospital", "town": "Paramakudi", "ownership": "Private", "specialty": "Orthopaedics", "phone": "", "emergency": "", "icu": "", "beds": "", "lat": 9.54441462151255, "lon": 78.59346492473418}, {"id": "H041", "name": "Yousuf Zulaikha Hospital", "town": "Keelakarai", "ownership": "Private", "specialty": "General Hospital", "phone": "04567-243764", "emergency": "", "icu": "", "beds": "", "lat": 9.232211056658008, "lon": 78.78391956931321}, {"id": "H042", "name": "Keelakarai Mission Hospital", "town": "Keelakarai", "ownership": "Private", "specialty": "General Hospital", "phone": "", "emergency": "", "icu": "", "beds": "", "lat": 9.230669038492774, "lon": 78.78799825767169}, {"id": "H043", "name": "Aravind Vision Centre - Mudukulathur", "town": "Mudukulathur", "ownership": "Private", "specialty": "Primary Eye Care / Vision Centre", "phone": "04576-299199", "emergency": "", "icu": "", "beds": "", "lat": 9.348895408644788, "lon": 78.51437791534339}, {"id": "H044", "name": "Aravind Vision Centre - Kamuthi", "town": "Kamuthi", "ownership": "Private", "specialty": "Primary Eye Care / Vision Centre", "phone": "04576-224225", "emergency": "", "icu": "", "beds": "", "lat": 9.416492438879292, "lon": 78.36599042221455}, {"id": "H045", "name": "PPS Hospital", "town": "Kamuthi", "ownership": "Private", "specialty": "Multi-specialty", "phone": "04576-223984", "emergency": "", "icu": "", "beds": "", "lat": 9.415329795947704, "lon": 78.36729302883586}, {"id": "H046", "name": "GoodLuck Hospital", "town": "Thondi", "ownership": "Private", "specialty": "Multi-specialty", "phone": "78719 53006", "emergency": "", "icu": "", "beds": "", "lat": 9.787184264549861, "lon": 78.91217546163568}];
+const COVERAGE_LIMIT_KM = 50;
+
+const map = L.map("map").setView([9.3633, 78.8564], 10);
+
+L.tileLayer(
+  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+  { attribution: "Tiles &copy; Esri", maxZoom: 19 }
+).addTo(map);
+
+let patientMarker = null;
+let hospitalMarkers = [];
+let routeLine = null;
+
+function distanceKm(lat1, lon1, lat2, lon2) {
+  const rad = value => value * Math.PI / 180;
+  const dLat = rad(lat2 - lat1);
+  const dLon = rad(lon2 - lon1);
+  const a = Math.sin(dLat / 2) ** 2 +
+    Math.cos(rad(lat1)) * Math.cos(rad(lat2)) *
+    Math.sin(dLon / 2) ** 2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function detectLocation() {
+  if (!navigator.geolocation) {
+    setStatus("This browser does not support GPS location. Please enter coordinates manually.");
+    return;
+  }
+
+  const button = document.getElementById("gpsButton");
+  button.disabled = true;
+  setStatus("Requesting GPS location permission...");
+
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      button.disabled = false;
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+      document.getElementById("latitude").value = lat;
+      document.getElementById("longitude").value = lon;
+      calculateHospitals(lat, lon, "GPS location detected successfully.");
+    },
+    error => {
+      button.disabled = false;
+      const messages = {
+        1: "Location permission denied. Allow location access or enter coordinates manually.",
+        2: "Unable to determine location. Please try again or enter coordinates manually.",
+        3: "GPS request timed out. Please try again or enter coordinates manually."
+      };
+      setStatus(messages[error.code] || "GPS location detection failed.");
+    },
+    { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
+  );
+}
+
+function useManualLocation() {
+  const lat = Number(document.getElementById("latitude").value);
+  const lon = Number(document.getElementById("longitude").value);
+
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) ||
+      lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+    setStatus("Please enter valid latitude and longitude values.");
+    return;
+  }
+
+  calculateHospitals(lat, lon, "Manual patient location entered.");
+}
+
+function setStatus(message) {
+  document.getElementById("status").textContent = message;
+}
+
+async function calculateHospitals(patientLat, patientLon, message) {
+  setStatus(message + " Calculating nearest hospitals and road routes...");
+  document.getElementById("results").textContent = "Loading hospital route information...";
+
+  if (patientMarker) map.removeLayer(patientMarker);
+  hospitalMarkers.forEach(marker => map.removeLayer(marker));
+  hospitalMarkers = [];
+  if (routeLine) map.removeLayer(routeLine);
+
+  patientMarker = L.marker([patientLat, patientLon])
+    .addTo(map).bindPopup("Patient Location").openPopup();
+
+  const nearest = hospitals.map(h => ({
+    ...h,
+    straightDistance: distanceKm(patientLat, patientLon, h.lat, h.lon)
+  })).sort((a, b) => a.straightDistance - b.straightDistance).slice(0, 5);
+
+  const outsideCoverage =
+    nearest.length > 0 && nearest[0].straightDistance > COVERAGE_LIMIT_KM;
+
+  const coverageNotice = document.getElementById("coverageNotice");
+
+  if (outsideCoverage) {
+    coverageNotice.innerHTML =
+      `<div class="warning"><b>Outside Ramanathapuram service coverage.</b><br>` +
+      `The nearest listed hospital is ${nearest[0].straightDistance.toFixed(2)} km away ` +
+      `in straight-line distance. Do not treat the distant hospital as a normal local recommendation.</div>`;
+  } else {
+    coverageNotice.innerHTML =
+      '<div class="coverage-ok">Patient location is within the configured 50 km hospital coverage threshold.</div>';
+  }
+
+  try {
+    const coordinates = [[patientLon, patientLat],
+      ...nearest.map(h => [h.lon, h.lat])];
+
+    const coordinateText = coordinates.map(c => c.join(",")).join(";");
+    const tableUrl =
+      "https://router.project-osrm.org/table/v1/driving/" +
+      coordinateText + "?annotations=distance,duration";
+
+    const tableResponse = await fetch(tableUrl);
+    if (!tableResponse.ok) throw new Error("OSRM table request failed.");
+
+    const table = await tableResponse.json();
+    if (table.code !== "Ok") throw new Error(table.message || "Road route unavailable.");
+
+    nearest.forEach((h, i) => {
+      h.roadDistance = table.distances[0][i + 1] / 1000;
+      h.travelMinutes = table.durations[0][i + 1] / 60;
+    });
+
+    if (nearest.some(h => !Number.isFinite(h.roadDistance) ||
+                          !Number.isFinite(h.travelMinutes))) {
+      throw new Error("A road route could not be calculated for one or more hospitals.");
+    }
+
+    nearest.sort((a, b) => a.travelMinutes - b.travelMinutes);
+    const best = nearest[0];
+
+    const routeUrl =
+      "https://router.project-osrm.org/route/v1/driving/" +
+      `${patientLon},${patientLat};${best.lon},${best.lat}` +
+      "?overview=full&geometries=geojson";
+
+    const routeResponse = await fetch(routeUrl);
+    if (!routeResponse.ok) throw new Error("Selected hospital route request failed.");
+
+    const routeData = await routeResponse.json();
+    if (routeData.code !== "Ok" || !routeData.routes.length) {
+      throw new Error("Unable to retrieve selected hospital route.");
+    }
+
+    const routeCoordinates = routeData.routes[0].geometry.coordinates
+      .map(point => [point[1], point[0]]);
+
+    routeLine = L.polyline(routeCoordinates, {
+      color: "#0066ff", weight: 6, opacity: 0.85
+    }).addTo(map);
+
+    nearest.forEach((h, i) => {
+      const marker = L.marker([h.lat, h.lon])
+        .addTo(map)
+        .bindPopup(
+          `<b>${i + 1}. ${escapeHtml(h.name)}</b><br>` +
+          `ID: ${escapeHtml(h.id)}<br>` +
+          `Road: ${h.roadDistance.toFixed(2)} km<br>` +
+          `Estimated time: ${h.travelMinutes.toFixed(1)} min`
+        );
+      hospitalMarkers.push(marker);
+    });
+
+    const bounds = L.latLngBounds([
+      [patientLat, patientLon],
+      ...nearest.map(h => [h.lat, h.lon])
+    ]);
+    map.fitBounds(bounds, {padding: [25, 25]});
+
+    document.getElementById("results").innerHTML = nearest.map((h, i) => `
+      <div class="hospital ${i === 0 && !outsideCoverage ? "best" : ""}">
+        <h3>${i + 1}. ${escapeHtml(h.name)}</h3>
+        ${i === 0 && !outsideCoverage ? "<b>Recommended: Shortest estimated road travel time</b><br><br>" : ""}
+        <b>Hospital ID:</b> ${escapeHtml(h.id)}<br>
+        <b>Town:</b> ${escapeHtml(h.town)}<br>
+        <b>Ownership:</b> ${escapeHtml(h.ownership)}<br>
+        <b>Straight-line distance:</b> ${h.straightDistance.toFixed(2)} km<br>
+        <b>Road distance:</b> ${h.roadDistance.toFixed(2)} km<br>
+        <b>Estimated travel time:</b> ${h.travelMinutes.toFixed(1)} minutes<br>
+        <b>Phone:</b> ${escapeHtml(h.phone || "Unknown")}<br>
+        <b>Emergency:</b> ${escapeHtml(h.emergency || "Unknown")}<br>
+        <b>ICU:</b> ${escapeHtml(h.icu || "Unknown")}<br>
+        <b>Beds:</b> ${escapeHtml(h.beds || "Unknown")}
+      </div>
+    `).join("");
+
+    setStatus(
+      `${message} Coordinates: ${patientLat.toFixed(6)}, ${patientLon.toFixed(6)}. ` +
+      `Nearest five hospitals and road routes loaded.` +
+      (outsideCoverage ? " Warning: patient is outside the configured service coverage." : "")
+    );
+
+  } catch (error) {
+    document.getElementById("results").textContent =
+      "Unable to calculate road routes: " + error.message +
+      ". Please check your internet connection and try again.";
+    setStatus("Patient location detected, but road route calculation failed.");
+  }
+}
+
+function escapeHtml(value) {
+  return String(value ?? "Unknown").replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;",
+    '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+</script>
+</body>
+</html>
