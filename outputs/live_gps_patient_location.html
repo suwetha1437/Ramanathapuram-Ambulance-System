@@ -295,7 +295,14 @@ async function calculateHospitals(patientLat, patientLon, message) {
         <b>Straight-line distance:</b> ${h.straightDistance.toFixed(2)} km<br>
         <b>Road distance:</b> ${h.roadDistance.toFixed(2)} km<br>
         <b>Estimated travel time:</b> ${h.travelMinutes.toFixed(1)} minutes<br>
-        <b>Phone:</b> ${escapeHtml(h.phone || "Unknown")}<br>
+        <b>Phone:</b> ${h.phone
+          ? `<a href="tel:${h.phone.replace(/[^\d+]/g, "")}">${escapeHtml(h.phone)}</a>`
+          : "Unknown"}<br>
+        <br>
+        <a href="https://www.google.com/maps/dir/?api=1&origin=${patientLat},${patientLon}&destination=${h.lat},${h.lon}&travelmode=driving"
+           target="_blank" rel="noopener noreferrer">
+          Navigate to Hospital
+        </a><br>
         <b>Emergency:</b> ${escapeHtml(h.emergency || "Unknown")}<br>
         <b>ICU:</b> ${escapeHtml(h.icu || "Unknown")}<br>
         <b>Beds:</b> ${escapeHtml(h.beds || "Unknown")}
